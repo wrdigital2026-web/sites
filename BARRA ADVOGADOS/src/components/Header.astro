@@ -1,0 +1,36 @@
+---
+import Logo from './Logo.astro';
+---
+<header>
+  <div class="wrap bar">
+    <Logo color="azul" />
+    <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu">
+      <ul>
+        <li><a href="#sobre">Perfil</a></li>
+        <li><a href="#areas">Áreas de atuação</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#academico">Acadêmico</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const burger = document.querySelector<HTMLButtonElement>('.burger');
+  const menu = document.getElementById('menu');
+  if (burger && menu) {
+    burger.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    menu.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.tagName === 'A') {
+        menu.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>

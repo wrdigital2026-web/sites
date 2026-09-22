@@ -1,0 +1,389 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { PUBS, PUB_LABEL } from '../data/publications.js';
+---
+<Layout
+  title="Juliano Barra Advogado — Previdência Complementar e Direito do Trabalho"
+  description="Escritório em São Paulo especializado em previdência complementar, previdência privada e direito do trabalho, com prática e produção acadêmica no Brasil e na Europa."
+>
+  <Header />
+
+  <main id="topo">
+
+    <!-- ============ HERO ============ -->
+    <div class="hero">
+      <div class="wrap">
+        <div class="hero-text">
+          <h1>Previdência e Direito do Trabalho, em profundidade.</h1>
+          <p>Advocacia especializada na área de previdência complementar e direito do trabalho, atendendo patrocinadoras, instituidores, gestores e empresas. Vinte e cinco anos de prática somados à docência em universidades brasileiras e internacionais — o mesmo rigor da produção acadêmica aplicado à decisão do cliente.</p>
+          <div class="acts">
+            <a class="btn btn-solid" href="#contato">Falar com o escritório</a>
+            <a class="btn btn-ghost" href="#academico">Produção acadêmica</a>
+          </div>
+        </div>
+        <div class="hero-media-wrap">
+          <figure class="hero-media"><img src="/assets/img/juliano-capa.jpg" alt="Juliano Barra" /></figure>
+          <span class="hero-badge">25 anos de prática</span>
+        </div>
+        <div class="credentials">
+          <div><b>Doutor summa cum laude</b>Université Paris 1 Panthéon-Sorbonne, 2016</div>
+          <div><b>Professor</b>Mackenzie e École de Droit de la Sorbonne</div>
+          <div><b>Consultor</b>OCDE, previdência complementar</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ TESE ============ -->
+    <section class="tese">
+      <div class="wrap">
+        <blockquote class="reveal">Juliano Barra atua há mais de duas décadas em direito social empresarial — área em que se encontram a previdência social, a previdência complementar e as relações de trabalho. O escritório é a extensão prática desse percurso: poucos temas, tratados com profundidade, para clientes que precisam de segurança jurídica em decisões de longo prazo.</blockquote>
+      </div>
+    </section>
+
+    <!-- ============ PERFIL ============ -->
+    <section id="sobre">
+      <div class="wrap sobre-grid">
+        <div class="reveal">
+          <h2>Quem atende<br />você</h2>
+          <figure class="perfil-foto"><img src="/assets/img/juliano-perfil.jpg" alt="Juliano Barra" /></figure>
+        </div>
+        <div class="sobre-body reveal" style="--reveal-delay:120ms">
+          <p class="lead">Juliano Barra atua há mais de duas décadas em direito social empresarial — área em que se encontram a previdência social, a previdência complementar e as relações de trabalho. O escritório é a extensão prática desse percurso: poucos temas, tratados com profundidade, para clientes que precisam de segurança jurídica em decisões de longo prazo.</p>
+          <p>Doutor em Direito pela Université Paris 1 Panthéon-Sorbonne com menção <em>summa cum laude</em> — a mais alta distinção concedida por universidades francesas, com autorização para publicação e indicação a prêmios de tese. A pesquisa, orientada pelo professor Francis Kessler, examinou a natureza jurídica dos fundos de pensão a partir da análise econômica do direito, em estudo comparado franco-brasileiro. Antes disso, o mestrado na PUC/SP, sob orientação do professor Wagner Balera, resultou no livro <em>Fundos de Pensão Instituídos na Previdência Privada Brasileira</em>, publicado pela LTr e ainda hoje referência no segmento.</p>
+          <p>Foi professor assistente contratado por concurso público na École de Droit de la Sorbonne, onde lecionou direito coletivo do trabalho, direito da proteção social e instituições jurisdicionais. É professor convidado do mestrado <em>Droit de la protection sociale d'entreprise</em> da mesma universidade e das universidades Paris Est-Créteil, Jean Moulin Lyon 3 e de Lorraine. No Brasil, é professor da Faculdade de Direito da Universidade Presbiteriana Mackenzie, também aprovado em processo seletivo público.</p>
+          <p>Na advocacia, integrou por onze anos o escritório Machado Meyer em São Paulo, onde foi referência nas áreas trabalhista e previdenciária. Em Paris, foi consultor da OCDE em previdência complementar e <em>of counsel</em> do escritório francês Valmy Avocats. Figura há vários anos entre os Advogados Mais Admirados na área de previdência e trabalho e em outras publicações no mesmo segmento.</p>
+          <ul class="factlist">
+            <li><b>Formação</b><span>Pesquisa pós-doutoral, Université Paris 1 (2017–2018) · Doutorado, Université Paris 1 Panthéon-Sorbonne (2016) · Mestrado, PUC/SP (2007) · Especialização em Direito do Trabalho, PUC/SP (2003) · Graduação, FMU (2000)</span></li>
+            <li><b>Docência</b><span>Universidade Presbiteriana Mackenzie · École de Droit de la Sorbonne (Paris 1) · UPEC · Université Jean Moulin Lyon 3 · Université de Lorraine</span></li>
+            <li><b>Associações</b><span>Société de Législation Comparée · Academic Network on European Social Charter and Social Rights · Rede Cielo Laboral · Association Française des Docteurs en Droit · IASP · Comissão de Previdência Complementar da OAB/SP · Instituto Cesarino Junior</span></li>
+            <li><b>Editorial</b><span>Membro correspondente da Revue de droit comparé du travail et de la sécurité sociale, Université de Bordeaux (COMPTRASEC/CNRS) · Parecerista em publicações jurídicas especializadas</span></li>
+            <li><b>Idiomas</b><span>Português · Francês · Inglês</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ÁREAS ============ -->
+    <section id="areas">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <h2>Três frentes,<br />um mesmo eixo</h2>
+          </div>
+          <p class="lead">A previdência complementar, o direito do trabalho e o direito social internacional respondem às mesmas perguntas por caminhos diferentes: quem custeia, quem decide e quem responde. Atuar nas três áreas permite antecipar o efeito de uma decisão em todas elas.</p>
+        </div>
+        <div class="tiles">
+          <a class="tile reveal" href="#previdencia">
+            <span>Entidades, patrocinadoras e instituidores</span>
+            <h3>Previdência Complementar e Privada</h3>
+            <p>Governança, contratos, investimentos e contencioso estratégico para entidades fechadas e abertas, patrocinadoras e instituidores.</p>
+          </a>
+          <a class="tile reveal" href="#trabalho" style="--reveal-delay:90ms">
+            <span>Empresas e departamentos jurídicos</span>
+            <h3>Direito do Trabalho</h3>
+            <p>Consultoria preventiva, negociação coletiva e contencioso em questões de alta complexidade, inclusive novas formas de trabalho.</p>
+          </a>
+          <a class="tile reveal" href="#internacional" style="--reveal-delay:180ms">
+            <span>Clientes e bancas no exterior</span>
+            <h3>Direito Social Internacional e Comparado</h3>
+            <p>Mobilidade internacional, acordos de previdência, normas da OIT e apoio técnico a escritórios e empresas estrangeiras no Brasil.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <section id="servicos">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <h2>O que fazemos,<br />em detalhe</h2>
+          </div>
+          <p class="lead">Cada frente reúne trabalho consultivo, regulatório e contencioso. A expertise e a segurança jurídica são valores essenciais do nosso escritório.</p>
+        </div>
+
+        <div class="practice" id="previdencia">
+          <h3 class="reveal">Previdência Complementar e Privada</h3>
+          <p class="reveal">A importância da previdência privada para a economia, somada à posição sensível ocupada por suas entidades — que administram recursos de interesse de terceiros —, faz do sistema um dos mais regulados do mundo. Os padrões de governança exigidos na administração e os controles impostos aos investimentos pedem acompanhamento técnico e constante.</p>
+          <div class="cols">
+            <div class="reveal">
+              <h4>Governança e contratual</h4>
+              <ul>
+                <li>Criação de entidades previdenciárias</li>
+                <li>Elaboração de regulamentos e contratos previdenciários</li>
+                <li>Contratos com prestadores de BPO e <em>pensiontechs</em></li>
+                <li>Retirada de patrocínio, extinção ou fechamento de planos</li>
+                <li>Equacionamento de déficit e destinação de superávit</li>
+                <li>Migração de participantes, portabilidade e transferência entre planos</li>
+                <li>Riscos em fusão, cisão, incorporação e transferência de gerenciamento</li>
+                <li>Planos de integridade, regimentos internos e códigos de conduta</li>
+                <li>Adequação à LGPD no tratamento de dados de participantes</li>
+                <li>Termos de ajustamento de conduta</li>
+                <li>Planos de saúde de autogestão</li>
+                <li>Cursos e treinamentos <em>in company</em></li>
+              </ul>
+            </div>
+            <div class="reveal" style="--reveal-delay:90ms">
+              <h4>Litígios e processos administrativos</h4>
+              <ul>
+                <li>Contencioso estratégico em previdência complementar</li>
+                <li>Litígios sobre alteração de regulamento, retirada de patrocínio e transferência de gerenciamento</li>
+                <li>Processos administrativos e judiciais envolvendo PREVIC e SUSEP</li>
+                <li>Discussões sobre o contrato previdenciário</li>
+                <li>Elegibilidade e concessão de benefícios</li>
+                <li>Defesa em ações coletivas, inquéritos civis e ações civis públicas</li>
+                <li>Ações envolvendo planos de saúde de autogestão</li>
+                <li>Recuperação de prejuízos absorvidos pelo investidor</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="practice" id="trabalho">
+          <h3 class="reveal">Direito do Trabalho</h3>
+          <p class="reveal">A atuação trabalhista tem ênfase na abordagem estratégica de situações complexas, que dependem tanto da interpretação da legislação quanto da leitura precisa do posicionamento dos tribunais regionais e superiores. O desenvolvimento social atinge diretamente as relações de trabalho e exige adequação constante dos negócios — com impactos relevantes na aplicação da lei.</p>
+          <div class="cols">
+            <div class="reveal">
+              <h4>Consultoria e assessoria</h4>
+              <ul>
+                <li>Pareceres em discussões de alto grau de complexidade, inclusive sobre novas formas de trabalho</li>
+                <li>Auditoria trabalhista com análise de riscos e acompanhamento do RH</li>
+                <li>Programas de <em>compliance</em> trabalhista e boas práticas de governança</li>
+                <li>Formas de contratação e estruturação de terceirização</li>
+                <li>Contratos de trabalho, manuais de conduta e regulamentos de empresa</li>
+                <li>Pacotes de benefícios e estruturas de remuneração</li>
+                <li>Contratos de altos executivos e empregados estrangeiros</li>
+                <li>Implementação de normas de saúde e segurança do trabalho</li>
+              </ul>
+            </div>
+            <div class="reveal" style="--reveal-delay:90ms">
+              <h4>Litígios e negociação coletiva</h4>
+              <ul>
+                <li>Contencioso estratégico e representação em processos judiciais</li>
+                <li>Negociações sindicais e dissídios coletivos</li>
+                <li>Procedimentos administrativos do MPT e da Inspeção do Trabalho</li>
+                <li>Arbitragem em conflitos trabalhistas</li>
+                <li>Defesa em ações coletivas, inquéritos civis e ações civis públicas</li>
+                <li>Teses e sustentação oral em recursos de revista repetitivos</li>
+              </ul>
+            </div>
+            <div class="reveal" style="--reveal-delay:180ms">
+              <h4>Trabalho, tecnologia e proteção social</h4>
+              <ul>
+                <li>Trabalho por plataformas digitais e enquadramento previdenciário</li>
+                <li>Gestão algorítmica, subordinação e monitoramento</li>
+                <li>Inteligência artificial aplicada à gestão de pessoas e ao contencioso</li>
+                <li>Tratamento de dados pessoais de empregados e candidatos</li>
+                <li>Responsabilidade social da empresa e critérios ESG na área trabalhista</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="practice" id="internacional">
+          <h3 class="reveal">Direito Social Internacional e Comparado</h3>
+          <p class="reveal">Empresas que operam em mais de uma jurisdição enfrentam regras de proteção social muitas vezes não convergentes. O escritório trabalha nessa fronteira, com prática regular em outros países e acesso direto à produção jurídica europeia.</p>
+          <div class="cols">
+            <div class="reveal">
+              <h4>Mobilidade e expatriação</h4>
+              <ul>
+                <li>Aplicação de acordos internacionais de previdência social entre o Brasil e outros países</li>
+                <li>Transferência de executivos e cálculo de tempo de contribuição no exterior</li>
+                <li>Planos de aposentadoria de expatriados e coemprego</li>
+                <li>Contratos internacionais de trabalho e destacamento</li>
+              </ul>
+            </div>
+            <div class="reveal" style="--reveal-delay:90ms">
+              <h4>Normas internacionais</h4>
+              <ul>
+                <li>Convenções da OIT e meio ambiente do trabalho</li>
+                <li>Carta Social Europeia e sua aplicação por jurisdições internas</li>
+                <li>Direito da União Europeia aplicável a fundos de pensão e IORP</li>
+                <li>Controle de convencionalidade em matéria social</li>
+              </ul>
+            </div>
+            <div class="reveal" style="--reveal-delay:180ms">
+              <h4>Suporte a bancas estrangeiras</h4>
+              <ul>
+                <li>Pareceres sobre direito brasileiro para escritórios e empresas no exterior</li>
+                <li>Coordenação com a rede de parceiros na Europa</li>
+                <li><em>Expert opinions</em> em arbitragens e litígios internacionais</li>
+                <li>Estudos comparados para reformas e projetos regulatórios</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACADÊMICO ============ -->
+    <section id="academico">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <h2>Pesquisa, docência<br />e publicações</h2>
+          </div>
+          <p class="lead">A produção acadêmica não é um acessório da prática: é o que permite sustentar teses novas em temas que ainda não têm jurisprudência consolidada. Reunimos aqui alguns de nossos livros, artigos, capítulos e conferências, no Brasil e na Europa.</p>
+        </div>
+
+        <div class="acad-cols">
+          <div class="acad-card reveal">
+            <h3>Linhas de pesquisa</h3>
+            <ul>
+              <li>Natureza jurídica dos fundos de pensão e análise econômica do direito</li>
+              <li>Previdência privada, regulação e novas tecnologias</li>
+              <li>Direito do trabalho, <em>algorithmic boss</em> e subordinação</li>
+              <li>Direito social internacional e europeu</li>
+              <li>Direito econômico, democracia e representatividade sindical</li>
+              <li>Crise do Estado de bem-estar social e solidariedade</li>
+            </ul>
+          </div>
+          <div class="acad-card reveal" style="--reveal-delay:90ms">
+            <h3>Docência atual</h3>
+            <ul>
+              <li>Mackenzie — Direito Individual do Trabalho, Direito Processual do Trabalho e Prática Previdenciária</li>
+              <li>Paris 1 Panthéon-Sorbonne — mestrado Droit de la protection sociale d'entreprise</li>
+              <li>Université Paris Est-Créteil, Lyon 3 e Lorraine — professor visitante</li>
+            </ul>
+          </div>
+          <div class="acad-card reveal" style="--reveal-delay:180ms">
+            <h3>Palestras e treinamentos</h3>
+            <ul>
+              <li>Cursos <em>in company</em> para entidades de previdência e departamentos jurídicos</li>
+              <li>Conferências em congressos no Brasil, França, Portugal, Espanha, Bélgica e Alemanha</li>
+              <li>Participação em bancas de doutorado e mestrado (USP, UFMG, PUC/SP, Mackenzie)</li>
+              <li>Orientação de dissertações e monografias de MBA em previdência complementar</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pubs reveal">
+          <div class="pub-controls">
+            <button class="chip" aria-pressed="true" data-filter="todos">Todos</button>
+            <button class="chip" aria-pressed="false" data-filter="livro">Livros</button>
+            <button class="chip" aria-pressed="false" data-filter="capitulo">Capítulos</button>
+            <button class="chip" aria-pressed="false" data-filter="artigo">Artigos</button>
+            <button class="chip" aria-pressed="false" data-filter="conferencia">Conferências</button>
+            <input class="pub-search" type="search" placeholder="Buscar por tema, título ou revista" aria-label="Buscar publicações" />
+          </div>
+          <p class="pub-count" id="pubCount"></p>
+          <div id="pubList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section id="contato">
+      <div class="wrap contact-grid">
+        <div class="reveal">
+          <h2 style="font-size:clamp(1.9rem,3.4vw,2.9rem);font-weight:300;color:var(--navy);margin:0;letter-spacing:-.025em">Vamos conversar<br />sobre o seu caso</h2>
+          <p style="max-width:46ch;margin-top:1.4rem">Atendemos empresas, entidades de previdência, patrocinadoras, instituidores, gestores de recursos e seguradoras, no Brasil e a partir do exterior. Estamos à disposição para tratar do seu caso com excelência e técnica.</p>
+          <ul class="contact-list">
+            <li><b>E-mail</b><span><a href="mailto:juliano@julianobarra.com.br">juliano@julianobarra.com.br</a></span></li>
+            <li><b>Telefone</b><span><a href="tel:+551140404950">+55 11 4040-4950</a></span></li>
+            <li><b>Celular</b><span><a href="tel:+5511981385431">+55 11 98138-5431</a></span></li>
+            <li><b>Escritório</b><span>São Paulo — SP, Brasil</span></li>
+            <li><b>Perfis</b><span><a href="http://lattes.cnpq.br/1588864419925169">Currículo Lattes</a> · <a href="#">LinkedIn</a></span></li>
+          </ul>
+        </div>
+        <form id="contact-form" class="reveal" style="--reveal-delay:120ms">
+          <h3>Enviar mensagem</h3>
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" required />
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" required />
+          <label for="org">Organização</label>
+          <input id="org" name="org" type="text" />
+          <label for="msg">Como podemos ajudar</label>
+          <textarea id="msg" name="msg" rows="4" required></textarea>
+          <button type="submit">Enviar mensagem</button>
+          <p class="form-note">Os dados enviados são usados apenas para responder ao contato, conforme a Política de Privacidade.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+
+  <script>
+    const revealTargets = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -10% 0px' }
+      );
+      revealTargets.forEach((el) => observer.observe(el));
+    } else {
+      revealTargets.forEach((el) => el.classList.add('is-visible'));
+    }
+  </script>
+
+  <script define:vars={{ PUBS, PUB_LABEL }}>
+    const form = document.getElementById('contact-form');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const note = form.querySelector('.form-note');
+      if (note) note.textContent = 'Formulário de demonstração — conectar ao e-mail do escritório na implementação.';
+    });
+
+    const list = document.getElementById('pubList');
+    const count = document.getElementById('pubCount');
+    const search = document.querySelector('.pub-search');
+    let filtro = 'todos';
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const sel = PUBS.filter(
+        (p) => (filtro === 'todos' || p.k === filtro) && (!q || (p.t + ' ' + p.v).toLowerCase().includes(q))
+      ).sort((a, b) => b.a - a.a);
+
+      count.textContent = sel.length + (sel.length === 1 ? ' registro' : ' registros');
+
+      if (!sel.length) {
+        list.innerHTML = '<p class="pub-empty">Nenhum registro para esta busca. Tente outro termo ou volte para "Todos".</p>';
+        return;
+      }
+
+      const anos = [...new Set(sel.map((p) => p.a))];
+      list.innerHTML = anos
+        .map(
+          (ano) => `
+        <div class="pub-year">
+          <h4>${ano}</h4>
+          <div>${sel
+            .filter((p) => p.a === ano)
+            .map(
+              (p) => `
+            <div class="pub-item">
+              <p><span class="tag">${PUB_LABEL[p.k]}</span> ${p.t}</p>
+              <p class="meta">${p.v}</p>
+            </div>`
+            )
+            .join('')}
+          </div>
+        </div>`
+        )
+        .join('');
+    }
+
+    document.querySelectorAll('.chip').forEach((c) =>
+      c.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+        filtro = c.dataset.filter;
+        render();
+      })
+    );
+    search?.addEventListener('input', render);
+    render();
+  </script>
+</Layout>

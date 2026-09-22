@@ -1,0 +1,44 @@
+---
+import Logo from './Logo.astro';
+---
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div style="color:var(--navy)">
+          <Logo color="azul" />
+        </div>
+        <p style="font-size:.95rem;max-width:34ch;margin-top:1.4rem">Previdência complementar, direito do trabalho e direito social internacional. São Paulo, Brasil.</p>
+      </div>
+      <div>
+        <h5>Navegação</h5>
+        <ul>
+          <li><a href="#sobre">Perfil</a></li>
+          <li><a href="#areas">Áreas de atuação</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#academico">Área acadêmica</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contato</h5>
+        <ul>
+          <li><a href="mailto:juliano@julianobarra.com.br">juliano@julianobarra.com.br</a></li>
+          <li><a href="tel:+551140404950">+55 11 4040-4950</a></li>
+          <li><a href="http://lattes.cnpq.br/1588864419925169">Currículo Lattes</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="ano"></span> Juliano Barra Advogado — julianobarra.com.br</span>
+      <span>OAB/SP · Conteúdo informativo, não constitui consulta jurídica</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const anoEl = document.getElementById('ano');
+  if (anoEl) anoEl.textContent = String(new Date().getFullYear());
+</script>

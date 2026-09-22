@@ -1,0 +1,710 @@
+---
+import { PUBS, PUB_LABEL } from '../data/publications.js';
+
+const pubsSorted = [...PUBS].sort((a, b) => b.a - a.a);
+const anoAtual = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<title>Juliano Barra Advogado — Dossiê Profissional</title>
+<meta name="description" content="Dossiê profissional de Juliano Barra: previdência complementar, direito do trabalho e direito social internacional. Doutor em Direito pela Université Paris 1 Panthéon-Sorbonne, professor no Brasil e na Europa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#023E5B;
+    --navy-deep:#012A3D;
+    --sage:#6D8D67;
+    --tapioca:#DCD7D0;
+    --tapioca-light:#EFECE7;
+    --paper:#FBFAF8;
+    --ink:#14222B;
+    --rule:rgba(2,62,91,.16);
+    --rule-dark:rgba(220,215,208,.28);
+    --serif:"Spectral",Georgia,"Times New Roman",serif;
+    --grotesk:"Space Grotesk","Futura","Century Gothic",system-ui,sans-serif;
+    --mono:"JetBrains Mono","SFMono-Regular",Consolas,monospace;
+    --sidebar-w:19rem;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:2rem}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:var(--grotesk);font-weight:500;letter-spacing:-.01em;color:var(--navy);margin:0}
+  a{color:inherit}
+  img,svg{display:block;max-width:100%}
+  p{margin:0 0 1.2rem;max-width:70ch}
+  p:last-child{margin-bottom:0}
+  ul,ol{margin:0;padding:0}
+
+  .skip-link{
+    position:absolute;left:-999px;top:auto;background:var(--sage);color:#fff;
+    font-family:var(--mono);font-size:.85rem;padding:.7rem 1.2rem;z-index:200;border-radius:4px;
+  }
+  .skip-link:focus{left:1rem;top:1rem}
+
+  :focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+
+  /* ---------- sidebar / sumário ---------- */
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+    background:var(--navy);color:var(--tapioca);
+    display:flex;flex-direction:column;
+    padding:2.4rem 1.9rem 1.8rem;
+    overflow-y:auto;z-index:50;
+  }
+  .brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:#fff}
+  .brand-mark{height:44px;width:auto;flex:0 0 auto}
+  .brand-words{font-family:var(--grotesk);line-height:1.1}
+  .brand-words strong{display:block;font-weight:600;font-size:.86rem;letter-spacing:.16em}
+  .brand-words em{display:block;font-style:normal;font-weight:400;font-size:.66rem;letter-spacing:.08em;margin-top:.3rem;opacity:.75}
+
+  .toc{margin-top:3.2rem}
+  .toc ol{list-style:none;border-top:1px solid var(--rule-dark)}
+  .toc li{border-bottom:1px solid var(--rule-dark)}
+  .toc a{
+    display:flex;align-items:baseline;gap:.9rem;padding:.9rem .1rem;
+    text-decoration:none;color:rgba(220,215,208,.72);
+    transition:color .18s;
+  }
+  .toc a:hover{color:#fff}
+  .toc-num{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.02em;
+    color:rgba(220,215,208,.72);flex:0 0 auto;
+    padding:.15rem .35rem;border-radius:3px;transition:background .18s,color .18s;
+  }
+  .toc-label{font-family:var(--grotesk);font-size:.86rem;letter-spacing:.01em;font-weight:400;transition:font-weight .18s}
+  .toc a.is-active{color:#fff}
+  .toc a.is-active .toc-label{font-weight:600}
+  .toc a.is-active .toc-num{background:var(--sage);color:var(--ink)}
+
+  .sidebar-bottom{margin-top:auto;padding-top:2.4rem;border-top:1px solid var(--rule-dark)}
+  .doc-meta{font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;line-height:1.7;color:rgba(220,215,208,.75);margin:0 0 1.1rem}
+  .doc-contact{font-family:var(--mono);font-size:.76rem;line-height:1.9;margin:0}
+  .doc-contact a{text-decoration:none;color:var(--tapioca);border-bottom:1px solid rgba(220,215,208,.3)}
+  .doc-contact a:hover{border-color:var(--sage);color:#fff}
+
+  /* ---------- área principal ---------- */
+  main{margin-left:var(--sidebar-w)}
+  .col{max-width:calc(100% - 6rem);padding:0 3rem;margin:0 auto}
+  section{padding:5.2rem 0}
+  section + section{border-top:1px solid var(--rule)}
+
+  .eyebrow{
+    font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;color:var(--sage);
+    margin:0 0 1rem;text-transform:uppercase;
+  }
+  .sec-title{display:grid;grid-template-columns:4.5rem 1fr;gap:1.4rem;align-items:baseline;margin-bottom:2.6rem}
+  .sec-title .num{font-family:var(--mono);font-size:1rem;color:var(--sage);font-weight:500}
+  .sec-title h2{font-size:clamp(1.7rem,3vw,2.35rem);letter-spacing:-.02em;line-height:1.15}
+  .lead{font-size:1.08rem;line-height:1.78;max-width:68ch;color:var(--ink)}
+
+  /* ---------- masthead ---------- */
+  .masthead{background:var(--paper);padding:4.6rem 0 4rem;border-top:none}
+  .masthead .col{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.7fr);gap:3.4rem;align-items:start}
+  .masthead h1{font-size:clamp(2.4rem,4.4vw,3.6rem);letter-spacing:-.02em;line-height:1.08;margin:.6rem 0 1.5rem}
+  .masthead .role{font-family:var(--mono);font-size:.85rem;letter-spacing:.03em;color:var(--navy);margin:0 0 1.6rem}
+  .masthead .lead-strong{font-family:var(--serif);font-style:italic;font-size:1.28rem;line-height:1.55;color:var(--navy);margin:0 0 1.2rem;max-width:34ch}
+
+  .spec-mini{border-top:1px solid var(--rule);margin-top:2.2rem}
+  .spec-mini dl{display:block;margin:0}
+  .spec-mini div{display:grid;grid-template-columns:9rem 1fr;gap:1.2rem;padding:.85rem 0;border-bottom:1px solid var(--rule)}
+  .spec-mini dt{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--sage);font-weight:500;margin:0}
+  .spec-mini dd{margin:0;font-size:.95rem;line-height:1.5}
+
+  .exhibit{border:1px solid var(--rule)}
+  .exhibit img{width:100%;height:auto}
+  .exhibit figcaption{
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;color:var(--navy);
+    padding:.7rem .9rem;border-top:1px solid var(--rule);
+  }
+
+  /* ---------- perfil ---------- */
+  .prose p{max-width:68ch}
+  .spec-sheet{border-top:1px solid var(--rule);margin-top:2.6rem}
+  .spec-sheet div{display:grid;grid-template-columns:11rem 1fr;gap:1.6rem;padding:1.15rem 0;border-bottom:1px solid var(--rule)}
+  .spec-sheet dt{font-family:var(--mono);font-size:.76rem;letter-spacing:.07em;color:var(--sage);font-weight:500;margin:0}
+  .spec-sheet dd{margin:0;font-size:.96rem;line-height:1.6;max-width:56ch}
+
+  /* ---------- áreas de atuação ---------- */
+  .area-entry{border-top:1px solid var(--rule);padding:2.4rem 0}
+  .area-entry:first-of-type{border-top:none;padding-top:0}
+  .area-head{display:grid;grid-template-columns:4.5rem 1fr;gap:1.4rem;align-items:baseline}
+  .area-head .subnum{font-family:var(--mono);font-size:.9rem;color:var(--sage)}
+  .area-tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em;color:var(--navy);opacity:.7;margin:0 0 .5rem}
+  .area-entry h3{font-size:1.4rem;margin:0 0 .8rem;letter-spacing:-.01em}
+  .area-entry p{max-width:66ch}
+
+  /* ---------- serviços ---------- */
+  #servicos{background:var(--tapioca)}
+  .practice{border-top:1px solid rgba(2,62,91,.2);padding:2.6rem 0}
+  .practice:first-of-type{border-top:none;padding-top:0}
+  .practice-head{display:grid;grid-template-columns:4.5rem 1fr;gap:1.4rem;align-items:baseline;margin-bottom:1.1rem}
+  .practice-head .subnum{font-family:var(--mono);font-size:.9rem;color:var(--sage)}
+  .practice h3{font-size:1.5rem;letter-spacing:-.01em}
+  .practice > p{max-width:66ch;margin:0 0 2rem}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2.4rem}
+  .cols h4{
+    font-family:var(--mono);font-size:.78rem;font-weight:500;letter-spacing:.06em;
+    color:var(--navy);margin:0 0 .9rem;padding-bottom:.6rem;border-bottom:1px solid rgba(2,62,91,.28);
+    text-transform:uppercase;
+  }
+  .cols ul{list-style:none}
+  .cols li{font-size:.94rem;line-height:1.58;padding:.48rem 0;border-bottom:1px dotted rgba(2,62,91,.2)}
+  .cols li:last-child{border-bottom:none}
+
+  /* ---------- acadêmico ---------- */
+  .acad-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem;margin-bottom:3.6rem}
+  .acad-card{border-top:1px solid var(--rule);padding-top:1.1rem}
+  .acad-card h4{font-family:var(--mono);font-size:.76rem;font-weight:500;letter-spacing:.06em;color:var(--sage);margin:0 0 .9rem;text-transform:uppercase}
+  .acad-card ul{list-style:none}
+  .acad-card li{font-size:.92rem;line-height:1.55;padding:.4rem 0;color:var(--ink)}
+
+  .pubs-head{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:1.6rem}
+  .chip{
+    font-family:var(--mono);font-size:.76rem;letter-spacing:.03em;color:var(--navy);cursor:pointer;
+    background:transparent;border:1px solid var(--rule);border-radius:20px;padding:.48rem 1.05rem;
+    transition:background .16s,color .16s,border-color .16s;text-transform:uppercase;
+  }
+  .chip:hover{border-color:var(--sage)}
+  .chip[aria-pressed="true"]{background:rgba(109,141,103,.16);color:var(--ink);border-color:var(--sage);font-weight:500}
+  .pub-search{
+    margin-left:auto;background:transparent;border:0;border-bottom:1px solid var(--rule);
+    color:var(--ink);font-family:var(--serif);font-size:.94rem;padding:.5rem .2rem;min-width:14rem;
+  }
+  .pub-search::placeholder{color:rgba(20,34,43,.45)}
+  .pub-search:focus{outline:none;border-color:var(--sage)}
+  .pub-count{font-family:var(--mono);font-size:.76rem;letter-spacing:.03em;color:var(--navy);opacity:.7;margin:0 0 1.2rem}
+
+  .pub-index-wrap{overflow-x:auto;border-top:1px solid var(--rule)}
+  table.pub-index{width:100%;border-collapse:collapse;min-width:34rem}
+  .pub-index thead th{
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--navy);
+    text-align:left;padding:.8rem .6rem;border-bottom:1px solid var(--rule);text-transform:uppercase;
+  }
+  .pub-index tbody tr{border-bottom:1px solid var(--rule);transition:background .14s}
+  .pub-index tbody tr:hover{background:rgba(109,141,103,.12)}
+  .pub-index td{padding:1rem .6rem;vertical-align:top}
+  .pub-index td.pub-year{font-family:var(--mono);font-size:.88rem;color:var(--navy);white-space:nowrap;width:4.5rem}
+  .pub-index td.pub-type{font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;color:var(--sage);white-space:nowrap;width:8rem}
+  .pub-title{display:block;font-size:.98rem;line-height:1.5;color:var(--ink)}
+  .pub-venue{display:block;font-family:var(--mono);font-size:.76rem;color:var(--navy);opacity:.65;margin-top:.3rem}
+  .pub-empty{font-family:var(--mono);font-size:.85rem;color:var(--navy);padding:2rem 0}
+  tr[hidden]{display:none}
+
+  /* ---------- contato ---------- */
+  #contato{background:#fff}
+  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:start}
+  .contact-list{border-top:1px solid var(--rule);margin-top:2rem}
+  .contact-list div{display:grid;grid-template-columns:7rem 1fr;gap:1.2rem;padding:1rem 0;border-bottom:1px solid var(--rule);align-items:baseline}
+  .contact-list dt{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--sage);font-weight:500;margin:0;text-transform:uppercase}
+  .contact-list dd{margin:0}
+  .contact-list a{text-decoration:none;border-bottom:1px solid var(--rule)}
+  .contact-list a:hover{border-color:var(--sage)}
+
+  form{background:var(--tapioca-light);padding:2.2rem}
+  form h3{font-size:1.1rem;margin:0 0 1.5rem}
+  label{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--sage);margin-bottom:.4rem;text-transform:uppercase}
+  input,textarea{
+    width:100%;background:transparent;border:0;border-bottom:1px solid var(--rule);
+    font-family:var(--serif);font-size:1rem;color:var(--ink);padding:.55rem 0;margin-bottom:1.4rem;
+  }
+  input:focus,textarea:focus{outline:none;border-color:var(--sage)}
+  button[type=submit]{
+    background:var(--navy);color:#fff;border:0;border-radius:4px;
+    font-family:var(--mono);font-size:.8rem;letter-spacing:.05em;padding:.85rem 1.9rem;cursor:pointer;
+    text-transform:uppercase;transition:background .18s;
+  }
+  button[type=submit]:hover{background:var(--navy-deep)}
+  .form-note{font-family:var(--mono);font-size:.72rem;color:rgba(20,34,43,.55);margin-top:1.2rem;line-height:1.6}
+
+  /* ---------- rodapé ---------- */
+  .doc-footer{background:var(--tapioca);padding:3rem 0}
+  .doc-footer .col{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.4rem;align-items:center}
+  .doc-footer p{font-family:var(--mono);font-size:.74rem;letter-spacing:.03em;color:var(--navy);margin:0;max-width:none}
+  .doc-footer nav ul{display:flex;flex-wrap:wrap;gap:1.4rem;list-style:none}
+  .doc-footer nav a{font-family:var(--mono);font-size:.74rem;letter-spacing:.03em;text-decoration:none;color:var(--navy)}
+  .doc-footer nav a:hover{color:var(--sage)}
+
+  @media (max-width:960px){
+    .sidebar{
+      position:sticky;top:0;left:auto;bottom:auto;width:auto;height:auto;
+      flex-direction:row;align-items:center;padding:1rem 1.2rem;overflow:visible;
+      z-index:80;
+    }
+    .brand{flex:0 0 auto}
+    .brand-words strong{font-size:.72rem}
+    .toc{margin-top:0;margin-left:1.6rem;overflow-x:auto;flex:1 1 auto}
+    .toc ol{display:flex;border-top:none;gap:.2rem}
+    .toc li{border-bottom:none;flex:0 0 auto}
+    .toc a{padding:.5rem .5rem;white-space:nowrap}
+    .sidebar-bottom{display:none}
+    main{margin-left:0}
+    .col{padding:0 1.4rem}
+    .masthead .col{grid-template-columns:1fr;gap:2rem}
+    .masthead{padding:2.6rem 0}
+    section{padding:3.4rem 0}
+    .acad-cols{grid-template-columns:1fr;gap:1.8rem}
+    .contact-grid{grid-template-columns:1fr}
+    .spec-mini div,.spec-sheet div,.contact-list div{grid-template-columns:1fr;gap:.3rem}
+    .sec-title{grid-template-columns:3rem 1fr;gap:.9rem}
+    .area-head,.practice-head{grid-template-columns:3rem 1fr;gap:.9rem}
+    .pub-search{margin-left:0;width:100%}
+    .pubs-head{flex-direction:column;align-items:stretch}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#topo" aria-label="Juliano Barra Advogado — início">
+    <img class="brand-mark" src="/assets/logo/logo-monograma-branco.svg" alt="" width="34" height="48">
+    <span class="brand-words"><strong>JULIANO<br>BARRA</strong><em>Advogado</em></span>
+  </a>
+
+  <nav class="toc" aria-label="Sumário do dossiê">
+    <ol>
+      <li><a href="#perfil" data-toc="perfil"><span class="toc-num">01</span><span class="toc-label">Perfil</span></a></li>
+      <li><a href="#areas" data-toc="areas"><span class="toc-num">02</span><span class="toc-label">Áreas de Atuação</span></a></li>
+      <li><a href="#servicos" data-toc="servicos"><span class="toc-num">03</span><span class="toc-label">Serviços</span></a></li>
+      <li><a href="#academico" data-toc="academico"><span class="toc-num">04</span><span class="toc-label">Produção Acadêmica</span></a></li>
+      <li><a href="#contato" data-toc="contato"><span class="toc-num">05</span><span class="toc-label">Contato</span></a></li>
+    </ol>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <p class="doc-meta">DOSSIÊ PROFISSIONAL<br>SÃO PAULO — SP, BRASIL</p>
+    <p class="doc-contact">
+      <a href="mailto:juliano@julianobarra.com.br">juliano@julianobarra.com.br</a><br>
+      <a href="tel:+551140404950">+55 11 4040-4950</a>
+    </p>
+  </div>
+</aside>
+
+<main id="conteudo">
+
+  <header class="masthead" id="topo">
+    <div class="col">
+      <div>
+        <p class="eyebrow">Dossiê profissional — advocacia</p>
+        <h1>Juliano Barra</h1>
+        <p class="role">Previdência Complementar · Direito do Trabalho · Direito Social Internacional</p>
+        <p class="lead-strong">Previdência e Direito do Trabalho, em profundidade.</p>
+        <p>Advocacia especializada na área de previdência complementar e direito do trabalho, atendendo patrocinadoras, instituidores, gestores e empresas. Vinte e cinco anos de prática somados à docência em universidades brasileiras e internacionais — o mesmo rigor da produção acadêmica aplicado à decisão do cliente.</p>
+        <div class="spec-mini">
+          <dl>
+            <div><dt>Formação</dt><dd>Doutor summa cum laude, Université Paris 1 Panthéon-Sorbonne, 2016</dd></div>
+            <div><dt>Docência</dt><dd>Professor, Mackenzie e École de Droit de la Sorbonne</dd></div>
+            <div><dt>Consultoria</dt><dd>Consultor, OCDE, previdência complementar</dd></div>
+          </dl>
+        </div>
+      </div>
+      <figure class="exhibit">
+        <img src="/assets/img/juliano-perfil-pb.jpg" alt="Retrato de Juliano Barra">
+        <figcaption>FIG. 01 — Juliano Barra, São Paulo</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <!-- ============ 01 PERFIL ============ -->
+  <section id="perfil">
+    <div class="col">
+      <div class="sec-title">
+        <span class="num">01</span>
+        <h2>Perfil</h2>
+      </div>
+      <div class="prose">
+        <p class="lead">Juliano Barra atua há mais de duas décadas em direito social empresarial — área em que se encontram a previdência social, a previdência complementar e as relações de trabalho. O escritório é a extensão prática desse percurso: poucos temas, tratados com profundidade, para clientes que precisam de segurança jurídica em decisões de longo prazo.</p>
+        <p style="margin-top:1.4rem">Doutor em Direito pela Université Paris 1 Panthéon-Sorbonne com menção <em>summa cum laude</em> — a mais alta distinção concedida por universidades francesas, com autorização para publicação e indicação a prêmios de tese. A pesquisa, orientada pelo professor Francis Kessler, examinou a natureza jurídica dos fundos de pensão a partir da análise econômica do direito, em estudo comparado franco-brasileiro. Antes disso, o mestrado na PUC/SP, sob orientação do professor Wagner Balera, resultou no livro <em>Fundos de Pensão Instituídos na Previdência Privada Brasileira</em>, publicado pela LTr e ainda hoje referência no segmento.</p>
+        <p>Foi professor assistente contratado por concurso público na École de Droit de la Sorbonne, onde lecionou direito coletivo do trabalho, direito da proteção social e instituições jurisdicionais. É professor convidado do mestrado <em>Droit de la protection sociale d'entreprise</em> da mesma universidade e das universidades Paris Est-Créteil, Jean Moulin Lyon 3 e de Lorraine. No Brasil, é professor da Faculdade de Direito da Universidade Presbiteriana Mackenzie, também aprovado em processo seletivo público.</p>
+        <p>Na advocacia, integrou por onze anos o escritório Machado Meyer em São Paulo, onde foi referência nas áreas trabalhista e previdenciária. Em Paris, foi consultor da OCDE em previdência complementar e <em>of counsel</em> do escritório francês Valmy Avocats. Figura há vários anos entre os Advogados Mais Admirados na área de previdência e trabalho e em outras publicações no mesmo segmento.</p>
+      </div>
+      <dl class="spec-sheet">
+        <div><dt>Formação</dt><dd>Pesquisa pós-doutoral, Université Paris 1 (2017–2018) · Doutorado, Université Paris 1 Panthéon-Sorbonne (2016) · Mestrado, PUC/SP (2007) · Especialização em Direito do Trabalho, PUC/SP (2003) · Graduação, FMU (2000)</dd></div>
+        <div><dt>Docência</dt><dd>Universidade Presbiteriana Mackenzie · École de Droit de la Sorbonne (Paris 1) · UPEC · Université Jean Moulin Lyon 3 · Université de Lorraine</dd></div>
+        <div><dt>Associações</dt><dd>Société de Législation Comparée · Academic Network on European Social Charter and Social Rights · Rede Cielo Laboral · Association Française des Docteurs en Droit · IASP · Comissão de Previdência Complementar da OAB/SP · Instituto Cesarino Junior</dd></div>
+        <div><dt>Editorial</dt><dd>Membro correspondente da Revue de droit comparé du travail et de la sécurité sociale, Université de Bordeaux (COMPTRASEC/CNRS) · Parecerista em publicações jurídicas especializadas</dd></div>
+        <div><dt>Idiomas</dt><dd>Português · Francês · Inglês</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ 02 ÁREAS DE ATUAÇÃO ============ -->
+  <section id="areas">
+    <div class="col">
+      <div class="sec-title">
+        <span class="num">02</span>
+        <h2>Três frentes, um mesmo eixo</h2>
+      </div>
+      <p class="lead">A previdência complementar, o direito do trabalho e o direito social internacional respondem às mesmas perguntas por caminhos diferentes: quem custeia, quem decide e quem responde. Atuar nas três áreas permite antecipar o efeito de uma decisão em todas elas.</p>
+
+      <div class="area-entry">
+        <div class="area-head">
+          <span class="subnum">02.1</span>
+          <div>
+            <p class="area-tag">Entidades, patrocinadoras e instituidores</p>
+            <h3>Previdência Complementar e Privada</h3>
+          </div>
+        </div>
+        <p>Governança, contratos, investimentos e contencioso estratégico para entidades fechadas e abertas, patrocinadoras e instituidores.</p>
+      </div>
+      <div class="area-entry">
+        <div class="area-head">
+          <span class="subnum">02.2</span>
+          <div>
+            <p class="area-tag">Empresas e departamentos jurídicos</p>
+            <h3>Direito do Trabalho</h3>
+          </div>
+        </div>
+        <p>Consultoria preventiva, negociação coletiva e contencioso em questões de alta complexidade, inclusive novas formas de trabalho.</p>
+      </div>
+      <div class="area-entry">
+        <div class="area-head">
+          <span class="subnum">02.3</span>
+          <div>
+            <p class="area-tag">Clientes e bancas no exterior</p>
+            <h3>Direito Social Internacional e Comparado</h3>
+          </div>
+        </div>
+        <p>Mobilidade internacional, acordos de previdência, normas da OIT e apoio técnico a escritórios e empresas estrangeiras no Brasil.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 SERVIÇOS ============ -->
+  <section id="servicos">
+    <div class="col">
+      <div class="sec-title">
+        <span class="num">03</span>
+        <h2>O que fazemos, em detalhe</h2>
+      </div>
+      <p class="lead">Cada frente reúne trabalho consultivo, regulatório e contencioso. A expertise e a segurança jurídica são valores essenciais do nosso escritório.</p>
+
+      <div class="practice">
+        <div class="practice-head">
+          <span class="subnum">03.1</span>
+          <h3>Previdência Complementar e Privada</h3>
+        </div>
+        <p>A importância da previdência privada para a economia, somada à posição sensível ocupada por suas entidades — que administram recursos de interesse de terceiros —, faz do sistema um dos mais regulados do mundo. Os padrões de governança exigidos na administração e os controles impostos aos investimentos pedem acompanhamento técnico e constante.</p>
+        <div class="cols">
+          <div>
+            <h4>Governança e contratual</h4>
+            <ul>
+              <li>Criação de entidades previdenciárias</li>
+              <li>Elaboração de regulamentos e contratos previdenciários</li>
+              <li>Contratos com prestadores de BPO e <em>pensiontechs</em></li>
+              <li>Retirada de patrocínio, extinção ou fechamento de planos</li>
+              <li>Equacionamento de déficit e destinação de superávit</li>
+              <li>Migração de participantes, portabilidade e transferência entre planos</li>
+              <li>Riscos em fusão, cisão, incorporação e transferência de gerenciamento</li>
+              <li>Planos de integridade, regimentos internos e códigos de conduta</li>
+              <li>Adequação à LGPD no tratamento de dados de participantes</li>
+              <li>Termos de ajustamento de conduta</li>
+              <li>Planos de saúde de autogestão</li>
+              <li>Cursos e treinamentos <em>in company</em></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Litígios e processos administrativos</h4>
+            <ul>
+              <li>Contencioso estratégico em previdência complementar</li>
+              <li>Litígios sobre alteração de regulamento, retirada de patrocínio e transferência de gerenciamento</li>
+              <li>Processos administrativos e judiciais envolvendo PREVIC e SUSEP</li>
+              <li>Discussões sobre o contrato previdenciário</li>
+              <li>Elegibilidade e concessão de benefícios</li>
+              <li>Defesa em ações coletivas, inquéritos civis e ações civis públicas</li>
+              <li>Ações envolvendo planos de saúde de autogestão</li>
+              <li>Recuperação de prejuízos absorvidos pelo investidor</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice">
+        <div class="practice-head">
+          <span class="subnum">03.2</span>
+          <h3>Direito do Trabalho</h3>
+        </div>
+        <p>A atuação trabalhista tem ênfase na abordagem estratégica de situações complexas, que dependem tanto da interpretação da legislação quanto da leitura precisa do posicionamento dos tribunais regionais e superiores. O desenvolvimento social atinge diretamente as relações de trabalho e exige adequação constante dos negócios — com impactos relevantes na aplicação da lei.</p>
+        <div class="cols">
+          <div>
+            <h4>Consultoria e assessoria</h4>
+            <ul>
+              <li>Pareceres em discussões de alto grau de complexidade, inclusive sobre novas formas de trabalho</li>
+              <li>Auditoria trabalhista com análise de riscos e acompanhamento do RH</li>
+              <li>Programas de <em>compliance</em> trabalhista e boas práticas de governança</li>
+              <li>Formas de contratação e estruturação de terceirização</li>
+              <li>Contratos de trabalho, manuais de conduta e regulamentos de empresa</li>
+              <li>Pacotes de benefícios e estruturas de remuneração</li>
+              <li>Contratos de altos executivos e empregados estrangeiros</li>
+              <li>Implementação de normas de saúde e segurança do trabalho</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Litígios e negociação coletiva</h4>
+            <ul>
+              <li>Contencioso estratégico e representação em processos judiciais</li>
+              <li>Negociações sindicais e dissídios coletivos</li>
+              <li>Procedimentos administrativos do MPT e da Inspeção do Trabalho</li>
+              <li>Arbitragem em conflitos trabalhistas</li>
+              <li>Defesa em ações coletivas, inquéritos civis e ações civis públicas</li>
+              <li>Teses e sustentação oral em recursos de revista repetitivos</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Trabalho, tecnologia e proteção social</h4>
+            <ul>
+              <li>Trabalho por plataformas digitais e enquadramento previdenciário</li>
+              <li>Gestão algorítmica, subordinação e monitoramento</li>
+              <li>Inteligência artificial aplicada à gestão de pessoas e ao contencioso</li>
+              <li>Tratamento de dados pessoais de empregados e candidatos</li>
+              <li>Responsabilidade social da empresa e critérios ESG na área trabalhista</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice">
+        <div class="practice-head">
+          <span class="subnum">03.3</span>
+          <h3>Direito Social Internacional e Comparado</h3>
+        </div>
+        <p>Empresas que operam em mais de uma jurisdição enfrentam regras de proteção social muitas vezes não convergentes. O escritório trabalha nessa fronteira, com prática regular em outros países e acesso direto à produção jurídica europeia.</p>
+        <div class="cols">
+          <div>
+            <h4>Mobilidade e expatriação</h4>
+            <ul>
+              <li>Aplicação de acordos internacionais de previdência social entre o Brasil e outros países</li>
+              <li>Transferência de executivos e cálculo de tempo de contribuição no exterior</li>
+              <li>Planos de aposentadoria de expatriados e coemprego</li>
+              <li>Contratos internacionais de trabalho e destacamento</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Normas internacionais</h4>
+            <ul>
+              <li>Convenções da OIT e meio ambiente do trabalho</li>
+              <li>Carta Social Europeia e sua aplicação por jurisdições internas</li>
+              <li>Direito da União Europeia aplicável a fundos de pensão e IORP</li>
+              <li>Controle de convencionalidade em matéria social</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Suporte a bancas estrangeiras</h4>
+            <ul>
+              <li>Pareceres sobre direito brasileiro para escritórios e empresas no exterior</li>
+              <li>Coordenação com a rede de parceiros na Europa</li>
+              <li><em>Expert opinions</em> em arbitragens e litígios internacionais</li>
+              <li>Estudos comparados para reformas e projetos regulatórios</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 PRODUÇÃO ACADÊMICA ============ -->
+  <section id="academico">
+    <div class="col">
+      <div class="sec-title">
+        <span class="num">04</span>
+        <h2>Pesquisa, docência e publicações</h2>
+      </div>
+      <p class="lead">A produção acadêmica não é um acessório da prática: é o que permite sustentar teses novas em temas que ainda não têm jurisprudência consolidada. Reunimos aqui alguns de nossos livros, artigos, capítulos e conferências, no Brasil e na Europa.</p>
+
+      <div class="acad-cols">
+        <div class="acad-card">
+          <h4>Linhas de pesquisa</h4>
+          <ul>
+            <li>Natureza jurídica dos fundos de pensão e análise econômica do direito</li>
+            <li>Previdência privada, regulação e novas tecnologias</li>
+            <li>Direito do trabalho, <em>algorithmic boss</em> e subordinação</li>
+            <li>Direito social internacional e europeu</li>
+            <li>Direito econômico, democracia e representatividade sindical</li>
+            <li>Crise do Estado de bem-estar social e solidariedade</li>
+          </ul>
+        </div>
+        <div class="acad-card">
+          <h4>Docência atual</h4>
+          <ul>
+            <li>Mackenzie — Direito Individual do Trabalho, Direito Processual do Trabalho e Prática Previdenciária</li>
+            <li>Paris 1 Panthéon-Sorbonne — mestrado Droit de la protection sociale d'entreprise</li>
+            <li>Université Paris Est-Créteil, Lyon 3 e Lorraine — professor visitante</li>
+          </ul>
+        </div>
+        <div class="acad-card">
+          <h4>Palestras e treinamentos</h4>
+          <ul>
+            <li>Cursos <em>in company</em> para entidades de previdência e departamentos jurídicos</li>
+            <li>Conferências em congressos no Brasil, França, Portugal, Espanha, Bélgica e Alemanha</li>
+            <li>Participação em bancas de doutorado e mestrado (USP, UFMG, PUC/SP, Mackenzie)</li>
+            <li>Orientação de dissertações e monografias de MBA em previdência complementar</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pubs">
+        <div class="area-head" style="margin-bottom:1.6rem">
+          <span class="subnum">04.1</span>
+          <h3 style="font-size:1.15rem">Índice de publicações</h3>
+        </div>
+
+        <div class="pubs-head">
+          <button class="chip" type="button" aria-pressed="true" data-filter="todos">Todos</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="livro">Livros</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="capitulo">Capítulos</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="artigo">Artigos</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="conferencia">Conferências</button>
+          <input class="pub-search" id="pubSearch" type="search" placeholder="Buscar por tema, título ou revista" aria-label="Buscar publicações">
+        </div>
+
+        <p class="pub-count" id="pubCount">{pubsSorted.length} registros</p>
+
+        <div class="pub-index-wrap">
+          <table class="pub-index" id="pubTable">
+            <thead>
+              <tr>
+                <th scope="col">Ano</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Registro</th>
+              </tr>
+            </thead>
+            <tbody id="pubBody">
+              {pubsSorted.map((p) => (
+                <tr data-type={p.k} data-search={(p.t + ' ' + p.v).toLowerCase()}>
+                  <td class="pub-year">{p.a}</td>
+                  <td class="pub-type">{PUB_LABEL[p.k]}</td>
+                  <td>
+                    <span class="pub-title">{p.t}</span>
+                    <span class="pub-venue">{p.v}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="pub-empty" id="pubEmpty" hidden>Nenhum registro para esta busca. Tente outro termo ou volte para "Todos".</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 CONTATO ============ -->
+  <section id="contato">
+    <div class="col contact-grid">
+      <div>
+        <div class="sec-title" style="margin-bottom:1.6rem">
+          <span class="num">05</span>
+          <h2>Vamos conversar sobre o seu caso</h2>
+        </div>
+        <p style="max-width:46ch">Atendemos empresas, entidades de previdência, patrocinadoras, instituidores, gestores de recursos e seguradoras, no Brasil e a partir do exterior. Estamos à disposição para tratar do seu caso com excelência e técnica.</p>
+        <dl class="contact-list">
+          <div><dt>E-mail</dt><dd><a href="mailto:juliano@julianobarra.com.br">juliano@julianobarra.com.br</a></dd></div>
+          <div><dt>Telefone</dt><dd><a href="tel:+551140404950">+55 11 4040-4950</a></dd></div>
+          <div><dt>Celular</dt><dd><a href="tel:+5511981385431">+55 11 98138-5431</a></dd></div>
+          <div><dt>Escritório</dt><dd>São Paulo — SP, Brasil</dd></div>
+          <div><dt>Perfis</dt><dd><a href="http://lattes.cnpq.br/1588864419925169">Currículo Lattes</a> · <a href="#">LinkedIn</a></dd></div>
+        </dl>
+      </div>
+      <form onsubmit="event.preventDefault();this.querySelector('.form-note').textContent='Formulário de demonstração — conectar ao e-mail do escritório na implementação.'">
+        <h3>Enviar mensagem</h3>
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" type="text" required>
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" required>
+        <label for="org">Organização</label>
+        <input id="org" name="org" type="text">
+        <label for="msg">Como podemos ajudar</label>
+        <textarea id="msg" name="msg" rows="4" required></textarea>
+        <button type="submit">Enviar mensagem</button>
+        <p class="form-note">Os dados enviados são usados apenas para responder ao contato, conforme a Política de Privacidade.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="doc-footer">
+    <div class="col">
+      <p>© {anoAtual} Juliano Barra Advogado — julianobarra.com.br · OAB/SP · Conteúdo informativo, não constitui consulta jurídica</p>
+      <nav aria-label="Rodapé">
+        <ul>
+          <li><a href="#perfil">Perfil</a></li>
+          <li><a href="#academico">Acadêmico</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#">Privacidade</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  /* ---------------- scroll-spy do sumário ---------------- */
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a'));
+  const linkByTarget = new Map(tocLinks.map((a) => [a.dataset.toc, a]));
+  const trackedSections = Array.from(document.querySelectorAll('main > section[id]'));
+
+  if ('IntersectionObserver' in window && trackedSections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const link = linkByTarget.get(entry.target.id);
+          if (!link) return;
+          tocLinks.forEach((a) => a.classList.remove('is-active'));
+          link.classList.add('is-active');
+        });
+      },
+      { rootMargin: '-15% 0px -70% 0px', threshold: 0 }
+    );
+    trackedSections.forEach((s) => spy.observe(s));
+  }
+
+  /* ---------------- índice de publicações ---------------- */
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#pubBody tr'));
+  const countEl = document.getElementById('pubCount');
+  const emptyEl = document.getElementById('pubEmpty');
+  const searchInput = document.getElementById('pubSearch') as HTMLInputElement | null;
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  let filtro = 'todos';
+
+  function applyFilter() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    let visible = 0;
+    rows.forEach((row) => {
+      const matchesType = filtro === 'todos' || row.dataset.type === filtro;
+      const matchesQuery = !q || (row.dataset.search || '').includes(q);
+      const show = matchesType && matchesQuery;
+      row.hidden = !show;
+      if (show) visible += 1;
+    });
+    if (countEl) countEl.textContent = visible + (visible === 1 ? ' registro' : ' registros');
+    if (emptyEl) emptyEl.hidden = visible !== 0;
+  }
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      filtro = chip.dataset.filter || 'todos';
+      applyFilter();
+    });
+  });
+  searchInput?.addEventListener('input', applyFilter);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+---
+const versoes = [
+  {
+    href: '/',
+    numero: '01',
+    nome: 'Versão Atual',
+    resumo: 'A versão em produção hoje: hero em azul petróleo escuro com tipografia grande e foto em Ken Burns (mesma direção da v5 — Autoridade Corporativa), navegação superior clássica, leitura em coluna única com revelação suave ao rolar.',
+  },
+  {
+    href: '/v2',
+    numero: '02',
+    nome: 'Dossiê Acadêmico',
+    resumo: 'Sumário lateral fixo, no espírito de um documento de referência. Publicações como índice filtrável, credenciais como ficha técnica.',
+  },
+  {
+    href: '/v3',
+    numero: '03',
+    nome: 'Manifesto Editorial',
+    resumo: 'Tipografia grande e autoral, faixas full-bleed em azul e verde salvia, citações extraídas da própria biografia como pull-quotes.',
+  },
+  {
+    href: '/v4',
+    numero: '04',
+    nome: 'Calma e Humana',
+    resumo: 'Composição assimétrica, verde salvia mais presente, tom mais acolhedor sem perder a seriedade — contraponto ao restante mais corporativo.',
+  },
+  {
+    href: '/v5',
+    numero: '05',
+    nome: 'Autoridade Corporativa',
+    resumo: 'Hero em azul petróleo escuro, tipografia grande e pesada (referência: TozziniFreire), foto com efeito Ken Burns (zoom lento contínuo) no lugar de vídeo. Versão adotada em produção.',
+  },
+  {
+    href: '/v6',
+    numero: '06',
+    nome: 'Hero em Vídeo',
+    resumo: 'Réplica mais literal do hero do TozziniFreire: vídeo corporativo em loop cobrindo toda a primeira dobra, com overlay escuro para legibilidade do texto. Vídeo de banco livre (Mixkit), sem a foto pessoal do Juliano em destaque.',
+  },
+];
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml" />
+  <title>Versões de design — Juliano Barra Advogado</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Spectral:ital,wght@0,300;0,400;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --navy:#023E5B; --sage:#6D8D67; --tapioca:#DCD7D0; --paper:#FBFAF8; --ink:#14222B;
+      --rule:rgba(2,62,91,.18);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"Spectral",Georgia,serif;line-height:1.6}
+    .wrap{max-width:1180px;width:90%;margin:0 auto;padding:5rem 0 6rem}
+    header p{font-family:"Jost",sans-serif;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin:0 0 1rem}
+    h1{font-family:"Jost",sans-serif;font-weight:300;font-size:clamp(2rem,4vw,2.8rem);color:var(--navy);margin:0 0 .9rem;letter-spacing:-.02em}
+    header > p.lead{font-family:"Spectral",serif;font-size:1.1rem;color:var(--ink);max-width:62ch;text-transform:none;letter-spacing:normal;font-weight:400}
+    ul{list-style:none;margin:3.5rem 0 0;padding:0;border-top:1px solid var(--rule)}
+    li{border-bottom:1px solid var(--rule)}
+    a.card{
+      display:grid;grid-template-columns:4rem 1fr auto;gap:1.6rem;align-items:center;
+      padding:1.8rem .5rem;text-decoration:none;color:inherit;transition:background .15s;
+    }
+    a.card:hover, a.card:focus-visible{background:rgba(2,62,91,.04)}
+    .num{font-family:"Jost",sans-serif;font-size:1.4rem;font-weight:300;color:var(--sage)}
+    .nome{font-family:"Jost",sans-serif;font-size:1.3rem;font-weight:400;color:var(--navy);margin:0 0 .4rem}
+    .resumo{margin:0;font-size:.98rem;color:var(--ink);max-width:68ch}
+    .ir{font-family:"Jost",sans-serif;font-size:.82rem;letter-spacing:.05em;color:var(--navy);white-space:nowrap}
+    footer{margin-top:4rem;font-family:"Jost",sans-serif;font-size:.8rem;color:rgba(20,34,43,.6)}
+    @media (max-width:640px){
+      a.card{grid-template-columns:1fr;gap:.5rem}
+      .ir{justify-self:start}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p>Juliano Barra Advogado — revisão de design</p>
+      <h1>Quatro possibilidades para o mesmo site</h1>
+      <p class="lead">Todas usam o mesmo conteúdo real e a mesma paleta de marca (azul petróleo, verde salvia, tapioca) — o que muda é a composição, a tipografia e o tom de cada uma. Clique para navegar por cada versão completa.</p>
+    </header>
+    <ul>
+      {versoes.map((v) => (
+        <li>
+          <a class="card" href={v.href}>
+            <span class="num">{v.numero}</span>
+            <span>
+              <span class="nome">{v.nome}</span>
+              <p class="resumo">{v.resumo}</p>
+            </span>
+            <span class="ir">Ver versão →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <footer>Página interna de revisão — não indexada.</footer>
+  </div>
+</body>
+</html>

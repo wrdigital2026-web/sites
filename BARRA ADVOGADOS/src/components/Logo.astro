@@ -1,0 +1,10 @@
+---
+interface Props {
+  color?: string;
+}
+const { color = 'azul' } = Astro.props as Props;
+---
+<a class="lockup" href="#topo" aria-label="Juliano Barra Advogado — início">
+  <img class="mark" src={`/assets/logo/logo-monograma-${color}.svg`} alt="" aria-hidden="true" width="46" height="66">
+  <span class="words"><b>JULIANO<br>BARRA</b><span>Advogado</span></span>
+</a>

@@ -1,0 +1,7 @@
+# Projetos com repositório e deploy próprios — fora deste monorepo
+/IMPORTADORA/
+/importadora-tmp/
+
+# sistema
+.DS_Store
+Thumbs.db
