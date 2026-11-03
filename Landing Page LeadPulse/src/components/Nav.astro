@@ -10,18 +10,9 @@ const links = [
 <header class="nav">
   <div class="container nav__bar">
     <a href="#inicio" class="nav__brand" aria-label="LeadPulse, voltar ao topo">
-      <span class="nav__mark" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M2 12h4l2.5-7L13 19l2.5-9L17.5 12H22"
-            stroke="currentColor"
-            stroke-width="2.25"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          ></path>
-        </svg>
+      <span class="nav__logo-badge">
+        <img src="/images/logo-linea.png" alt="LeadPulse" class="nav__logo" width="203" height="52" />
       </span>
-      LeadPulse
     </a>
 
     <nav class="nav__links" aria-label="Navegação principal">
@@ -67,17 +58,22 @@ const links = [
   .nav__brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.5em;
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: var(--step-0);
     text-decoration: none;
     color: var(--ink);
   }
 
-  .nav__mark {
+  .nav__logo-badge {
     display: inline-flex;
-    color: var(--accent);
+    align-items: center;
+    background: var(--ink);
+    border-radius: var(--radius-pill);
+    padding: 0.5em 1em;
+  }
+
+  .nav__logo {
+    display: block;
+    height: 1.4rem;
+    width: auto;
   }
 
   .nav__links {
@@ -125,6 +121,10 @@ const links = [
     background: var(--ink);
     display: block;
     margin-inline: auto;
+  }
+
+  .menu[hidden] {
+    display: none;
   }
 
   .menu {
