@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HeroVideo from '../components/HeroVideo.astro';
 import PathCards from '../components/PathCards.astro';
 import Stats from '../components/Stats.astro';
 import ServiceCards from '../components/ServiceCards.astro';
@@ -9,13 +10,7 @@ import People from '../components/People.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 ---
 <Base title="Almeco | Consultoria e gestão em comércio exterior" description="Consultoria e gestão de importação e exportação desde 1994, com acompanhamento direto de especialistas.">
-  <section class="topo escuro">
-    <div class="wrap">
-      <h1>Importar e exportar com quem conhece o caminho</h1>
-      <p>Consultoria e gestão em comércio exterior desde 1994</p>
-      <a class="botao botao-claro" href="/contato/">Fale com um especialista</a>
-    </div>
-  </section>
+  <HeroVideo />
   <PathCards />
   <Stats />
   <ServiceCards />
@@ -24,9 +19,3 @@ import ContactBlock from '../components/ContactBlock.astro';
   <People />
   <ContactBlock />
 </Base>
-
-<style>
-  .topo { display: flex; align-items: flex-end; min-height: min(82dvh, 46rem); padding-block: clamp(3rem, 9vw, 6rem); }
-  h1 { max-width: 16ch; }
-  p { font-size: 1.15rem; margin-bottom: 1.75rem; }
-</style>
