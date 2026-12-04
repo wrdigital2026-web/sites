@@ -1,0 +1,26 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import { LEGAL } from '../config/legal';
+const v = (value: string | null) => value ?? 'a informar';
+---
+<InnerPage title="Termos de uso | Almeco" description="Condições de uso do site da Almeco." heading="Termos de uso" lead="Condições para a navegação neste site." semContato>
+  <article class="secao">
+    <div class="wrap texto">
+      <h2>Responsável pelo site</h2>
+      <p>Razão social: {v(LEGAL.razaoSocial)}. CNPJ: {v(LEGAL.cnpj)}.</p>
+      <h2>Natureza do conteúdo</h2>
+      <p>As informações têm caráter geral e não substituem a análise de cada operação. Normas de comércio exterior mudam, e prazos, custos e exigências dependem do caso concreto.</p>
+      <h2>Contratação</h2>
+      <p>O envio de uma mensagem não cria contrato. Os serviços são definidos em proposta própria.</p>
+      <h2>Propriedade intelectual</h2>
+      <p>A marca e os textos do site não podem ser usados sem autorização. Imagens e vídeos seguem as licenças dos respectivos autores.</p>
+      <h2>Links externos</h2>
+      <p>A Almeco não responde pelo conteúdo de sites de terceiros indicados aqui.</p>
+    </div>
+  </article>
+</InnerPage>
+
+<style>
+  .texto { max-width: 48rem; }
+  h2 { font-size: 1.35rem; margin-top: 2rem; }
+</style>

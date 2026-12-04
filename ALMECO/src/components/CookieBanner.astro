@@ -1,0 +1,24 @@
+---
+const ga = import.meta.env.PUBLIC_GA_ID ?? '';
+---
+<section class="cookies" aria-label="Cookies" data-consent data-ga={ga} hidden>
+  <p>Usamos cookies de medição somente se você aceitar. <a href="/politica-de-privacidade/">Saiba mais</a></p>
+  <div>
+    <button type="button" class="opcao" data-accept>Aceitar</button>
+    <button type="button" class="opcao" data-refuse>Recusar</button>
+  </div>
+</section>
+
+<script>
+  import '../scripts/consent-ui';
+</script>
+
+<style>
+  .cookies { position: fixed; left: 1rem; bottom: 1rem; z-index: 60; width: min(28rem, 100% - 2rem); padding: 1.1rem 1.25rem; background: var(--branco); border: 1px solid #c4dde5; border-radius: var(--raio); box-shadow: 0 14px 40px rgb(7 34 47 / 0.22); font-size: 0.9rem; }
+  .cookies[hidden] { display: none; }
+  p { margin-bottom: 0.8rem; }
+  div { display: flex; gap: 0.75rem; }
+  .opcao { flex: 1; min-height: 2.75rem; border: 2px solid var(--azul-profundo); border-radius: var(--raio); background: var(--branco); color: var(--azul-profundo); font: 600 0.9rem var(--fonte); cursor: pointer; }
+  .opcao:hover { background: var(--gelo); }
+  @media (max-width: 48rem) { .cookies { bottom: 5.25rem; } }
+</style>

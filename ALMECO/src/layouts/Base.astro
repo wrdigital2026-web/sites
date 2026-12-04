@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import MobileBar from '../components/MobileBar.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 import { SITE } from '../config/site';
 import type { WhatsAppContext } from '../lib/whatsapp';
 
@@ -54,5 +55,6 @@ const organization = {
     <Footer />
     <WhatsAppButton context={context} />
     <MobileBar context={context} />
+    <CookieBanner />
   </body>
 </html>

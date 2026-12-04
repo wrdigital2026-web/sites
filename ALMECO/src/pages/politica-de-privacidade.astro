@@ -1,0 +1,29 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import { LEGAL } from '../config/legal';
+const v = (value: string | null) => value ?? 'a informar';
+---
+<InnerPage title="Política de privacidade | Almeco" description="Como a Almeco trata os dados pessoais recebidos pelo site." heading="Política de privacidade" lead="Como tratamos os dados recebidos por este site." semContato>
+  <article class="secao">
+    <div class="wrap texto">
+      <h2>Quem é responsável</h2>
+      <p>Razão social: {v(LEGAL.razaoSocial)}. CNPJ: {v(LEGAL.cnpj)}. Endereço: {v(LEGAL.endereco)}. Contato para assuntos de privacidade: {v(LEGAL.contatoPrivacidade)}.</p>
+      <h2>Dados que recebemos</h2>
+      <p>No formulário de contato: nome, empresa, e-mail, telefone, situação da empresa no comércio exterior, serviço de interesse e a mensagem. Esses dados são enviados por e-mail à equipe, por meio de um provedor de envio, e o site não os grava em banco de dados.</p>
+      <p>Para evitar abuso do formulário, o endereço de IP é usado temporariamente para limitar a quantidade de envios. O provedor de hospedagem pode manter registros técnicos de acesso.</p>
+      <h2>Para que usamos</h2>
+      <p>Para responder ao seu contato e dar andamento ao atendimento que você pediu.</p>
+      <h2>Cookies e medição</h2>
+      <p>A ferramenta de medição de audiência (Google Analytics) só é carregada se você aceitar. O conteúdo digitado no formulário não é enviado a ela. A sua escolha fica guardada no navegador e pode ser alterada em "Preferências de cookies", no rodapé.</p>
+      <h2>WhatsApp e redes sociais</h2>
+      <p>Os links levam a serviços de terceiros, que seguem as próprias políticas.</p>
+      <h2>Seus direitos</h2>
+      <p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir confirmação, acesso, correção, exclusão e informações sobre o compartilhamento dos seus dados, além de revogar o consentimento.</p>
+    </div>
+  </article>
+</InnerPage>
+
+<style>
+  .texto { max-width: 48rem; }
+  h2 { font-size: 1.35rem; margin-top: 2rem; }
+</style>
