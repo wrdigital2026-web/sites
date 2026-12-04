@@ -61,3 +61,17 @@ Reformulação do site www.almeco.com.br. Anotado em 04/12/2026.
 ## Regra
 
 Não publicar número, certificação, cliente ou depoimento sem confirmação do cliente. O que não chegar fica de fora.
+
+## Checklist de entrega (conferido em 04/12/2026)
+
+Prontos no site: página 404, título e descrição por página, imagem de compartilhamento, favicon, robots.txt, sitemap, texto alternativo, telas pequenas, botão fixo no celular, estados de carregamento e de erro do formulário, página de agradecimento, aviso de cookies e imagens comprimidas.
+
+Dependem de informação ou decisão antes de publicar:
+
+- [ ] Política de privacidade e termos de uso: páginas prontas, faltam razão social, CNPJ e contato de privacidade, e revisão jurídica
+- [ ] Analytics: código pronto, falta o identificador do Google Analytics
+- [ ] Formulário: pronto, faltam o e-mail de destino, o remetente e a chave do serviço de envio
+- [ ] Arquivo do vídeo do navio (o topo roda só com o porto)
+- [ ] Medição do Lighthouse (precisa autorizar o download da ferramenta)
+
+Roteiro completo em `docs/PUBLICACAO.md`.
