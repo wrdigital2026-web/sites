@@ -1,0 +1,46 @@
+---
+const links = [
+  ['Serviços', '/servicos/'],
+  ['Começar', '/comecar/'],
+  ['Já opero', '/ja-opero/'],
+  ['Quem somos', '/quem-somos/'],
+];
+const current = Astro.url.pathname;
+---
+<header>
+  <div class="wrap linha">
+    <a class="marca" href="/"><img src="/img/logo.png" width="170" height="44" alt="Almeco, gestão em comércio exterior" /></a>
+    <nav class="grande" aria-label="Principal">
+      {links.map(([label, href]) => <a href={href} aria-current={current.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <a class="botao cta" href="/contato/">Fale com um especialista</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Menu">
+        {links.map(([label, href]) => <a href={href}>{label}</a>)}
+        <a href="/contato/">Contato</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  header { position: sticky; top: 0; z-index: 40; background: var(--branco); border-bottom: 1px solid #dcebef; }
+  .linha { display: flex; align-items: center; gap: 1.5rem; min-height: 5rem; }
+  .marca { margin-right: auto; }
+  .marca img { height: auto; }
+  .grande { display: flex; gap: 1.6rem; }
+  .grande a { color: var(--azul-profundo); font-weight: 600; font-size: 0.92rem; text-decoration: none; padding-block: 0.4rem; border-bottom: 2px solid transparent; }
+  .grande a:hover, .grande a[aria-current='page'] { border-bottom-color: var(--azul-logo); }
+  .menu { display: none; }
+  summary { cursor: pointer; font-weight: 600; color: var(--azul-profundo); padding: 0.7rem 1rem; border: 2px solid var(--azul-profundo); border-radius: var(--raio); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .menu nav { position: absolute; inset: 100% 0 auto 0; display: grid; background: var(--branco); border-bottom: 1px solid #dcebef; padding: 0.5rem var(--margem) 1rem; }
+  .menu nav a { padding: 0.85rem 0; color: var(--azul-profundo); font-weight: 600; text-decoration: none; border-top: 1px solid var(--gelo); }
+  @media (max-width: 62rem) {
+    .grande, .cta { display: none; }
+    .menu { display: block; }
+    .linha { min-height: 4.25rem; }
+    .marca img { width: 140px; }
+  }
+</style>

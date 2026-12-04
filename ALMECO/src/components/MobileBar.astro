@@ -1,0 +1,17 @@
+---
+import { whatsappUrl, type WhatsAppContext } from '../lib/whatsapp';
+const { context } = Astro.props as { context: WhatsAppContext };
+---
+<div class="barra" data-testid="barra-fixa">
+  <a class="zap" data-whatsapp href={whatsappUrl(context)} target="_blank" rel="noopener">WhatsApp</a>
+  <a class="botao" href="/contato/">Fale com um especialista</a>
+</div>
+
+<style>
+  .barra { display: none; }
+  @media (max-width: 48rem) {
+    .barra { position: fixed; inset: auto 0 0 0; z-index: 50; display: grid; grid-template-columns: 1fr 1.6fr; gap: 0.6rem; padding: 0.65rem 0.75rem calc(0.65rem + env(safe-area-inset-bottom)); background: var(--branco); border-top: 1px solid #dcebef; }
+    .zap { display: flex; align-items: center; justify-content: center; border-radius: var(--raio); background: #0f7a54; color: #fff; font-weight: 600; text-decoration: none; }
+    .botao { font-size: 0.85rem; padding-inline: 0.5rem; text-align: center; }
+  }
+</style>

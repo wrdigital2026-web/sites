@@ -1,0 +1,20 @@
+---
+import { whatsappUrl, type WhatsAppContext } from '../lib/whatsapp';
+interface Props { context?: WhatsAppContext; label?: string; service?: string }
+const { context = { kind: 'general' }, label = 'Fale com um especialista', service } = Astro.props;
+const href = service ? `/contato/?servico=${service}` : '/contato/';
+---
+<section class="secao gelo">
+  <div class="wrap">
+    <h2>Conte o que a sua empresa precisa</h2>
+    <p>A equipe da Almeco responde pelo canal que você preferir.</p>
+    <div class="acoes">
+      <a class="botao" href={href}>{label}</a>
+      <a class="botao botao-linha" data-whatsapp href={whatsappUrl(context)} target="_blank" rel="noopener">Conversar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .acoes { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.5rem; }
+</style>

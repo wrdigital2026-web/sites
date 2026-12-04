@@ -1,0 +1,14 @@
+---
+import { whatsappUrl, type WhatsAppContext } from '../lib/whatsapp';
+const { context } = Astro.props as { context: WhatsAppContext };
+---
+<a class="flutuante" data-testid="whatsapp-flutuante" data-whatsapp href={whatsappUrl(context)} target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2a8.5 8.5 0 1 1 3 3z"/><path d="M9 8.5c0 4 2.5 6.5 6.5 6.5l1-1.6-2.3-1.2-1 1c-1.2-.5-2-1.3-2.5-2.5l1-1L10.6 7.5z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<style>
+  .flutuante { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 50; display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.2rem; border-radius: 999px; background: #0f7a54; color: #fff; font-weight: 600; text-decoration: none; box-shadow: 0 10px 28px rgb(7 34 47 / 0.28); }
+  .flutuante:hover { background: #0c6746; }
+  @media (max-width: 48rem) { .flutuante { display: none; } }
+</style>

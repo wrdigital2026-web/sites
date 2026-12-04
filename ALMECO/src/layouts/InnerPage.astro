@@ -1,0 +1,24 @@
+---
+import Base from './Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import type { WhatsAppContext } from '../lib/whatsapp';
+
+interface Props { title: string; description: string; heading: string; lead: string; context?: WhatsAppContext; noindex?: boolean; ctaLabel?: string; service?: string; semContato?: boolean }
+const { heading, lead, ctaLabel, service, semContato = false, ...base } = Astro.props;
+---
+<Base {...base}>
+  <div class="faixa escuro">
+    <div class="wrap">
+      <h1>{heading}</h1>
+      <p>{lead}</p>
+    </div>
+  </div>
+  <slot />
+  {!semContato && <ContactBlock context={base.context} label={ctaLabel} service={service} />}
+</Base>
+
+<style>
+  .faixa { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .faixa h1 { max-width: 22ch; }
+  .faixa p { font-size: 1.1rem; margin: 0; }
+</style>

@@ -1,0 +1,59 @@
+---
+import { SITE } from '../config/site';
+import { services } from '../data/services';
+import { whatsappUrl } from '../lib/whatsapp';
+
+const social = [
+  ['Instagram', SITE.social.instagram],
+  ['Facebook', SITE.social.facebook],
+  ['LinkedIn', SITE.social.linkedin],
+].filter((item): item is [string, string] => Boolean(item[1]));
+---
+<footer>
+  <div class="wrap colunas">
+    <div>
+      <p class="nome">Almeco</p>
+      <p>Consultoria e gestão em comércio exterior desde 1994.</p>
+    </div>
+    <div>
+      <h2>Serviços</h2>
+      <ul>{services.map((s) => <li><a href={`/servicos/${s.slug}/`}>{s.title}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>A Almeco</h2>
+      <ul>
+        <li><a href="/comecar/">Quero começar</a></li>
+        <li><a href="/ja-opero/">Já opero</a></li>
+        <li><a href="/quem-somos/">Quem somos</a></li>
+        <li><a href="/contato/">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Fale conosco</h2>
+      <ul>
+        <li><a data-whatsapp href={whatsappUrl({ kind: 'general' })} target="_blank" rel="noopener">WhatsApp (11) 99148-0203</a></li>
+        {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
+        {social.map(([label, href]) => <li><a href={href} target="_blank" rel="noopener">{label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap base">
+    <a href="/politica-de-privacidade/">Política de privacidade</a>
+    <a href="/termos-de-uso/">Termos de uso</a>
+    <button type="button" data-consent-open>Preferências de cookies</button>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--noite); color: #bfd5de; font-size: 0.9rem; padding-block: 3.5rem 2rem; }
+  .colunas { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .nome { font-size: 1.5rem; font-weight: 700; color: var(--branco); }
+  h2 { font-size: 0.95rem; color: var(--branco); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+  a { color: #bfd5de; text-decoration: none; }
+  a:hover { color: var(--branco); text-decoration: underline; }
+  .base { display: flex; flex-wrap: wrap; gap: 1.25rem; border-top: 1px solid #1d4254; margin-top: 2.5rem; padding-top: 1.5rem; }
+  button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+  button:hover { color: var(--branco); text-decoration: underline; }
+  @media (max-width: 48rem) { footer { padding-bottom: 6.5rem; } }
+</style>
