@@ -8,6 +8,8 @@ h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
 h3 { font-size: 1.2rem; }
 p { margin: 0 0 1rem; max-width: 65ch; text-wrap: pretty; }
 a { color: var(--petroleo); }
+::selection { background: var(--azul-claro); color: var(--noite); }
+input, textarea, select { caret-color: var(--petroleo); accent-color: var(--petroleo); }
 :focus-visible { outline: 3px solid var(--petroleo); outline-offset: 3px; }
 .escuro :focus-visible, footer :focus-visible { outline-color: var(--azul-claro); }
 .wrap { width: min(var(--largura), 100% - 2 * var(--margem)); margin-inline: auto; }

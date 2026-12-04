@@ -55,5 +55,6 @@ const social = [
   .base { display: flex; flex-wrap: wrap; gap: 1.25rem; border-top: 1px solid #1d4254; margin-top: 2.5rem; padding-top: 1.5rem; }
   button { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
   button:hover { color: var(--branco); text-decoration: underline; }
+  @media (min-width: 30rem) and (max-width: 64rem) { .colunas { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 48rem) { footer { padding-bottom: 6.5rem; } }
 </style>

@@ -2,8 +2,8 @@
 interface Props { items: { q: string; a: string }[] }
 const { items } = Astro.props;
 ---
-<section class="secao gelo" data-reveal>
-  <div class="wrap estreito">
+<section class="secao" data-reveal>
+  <div class="wrap">
     <h2>Perguntas frequentes</h2>
     {items.map((item) => (
       <details>
@@ -15,8 +15,7 @@ const { items } = Astro.props;
 </section>
 
 <style>
-  .estreito { max-width: 52rem; }
-  details { border-bottom: 1px solid #c4dde5; }
+  details { max-width: 52rem; border-bottom: 1px solid #c4dde5; }
   summary { cursor: pointer; padding: 1.15rem 0; font-weight: 600; color: var(--azul-profundo); }
   p { padding-bottom: 1rem; }
 </style>

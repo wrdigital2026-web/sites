@@ -21,4 +21,9 @@ const ga = import.meta.env.PUBLIC_GA_ID ?? '';
   .opcao { flex: 1; min-height: 2.75rem; border: 2px solid var(--azul-profundo); border-radius: var(--raio); background: var(--branco); color: var(--azul-profundo); font: 600 0.9rem var(--fonte); cursor: pointer; }
   .opcao:hover { background: var(--gelo); }
   @media (max-width: 48rem) { .cookies { bottom: 5.25rem; } }
+  @media (min-width: 64rem) {
+    .cookies { display: flex; align-items: center; gap: 1.25rem; width: min(46rem, 100% - 2rem); padding-block: 0.75rem; }
+    p { margin: 0; flex: 1; }
+    .opcao { min-width: 7rem; }
+  }
 </style>

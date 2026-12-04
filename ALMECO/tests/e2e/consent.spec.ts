@@ -57,3 +57,11 @@ test('páginas legais existem', async ({ page }) => {
     await expect(page.locator('h1')).toHaveText(title);
   }
 });
+
+test('computador: banner não cobre o botão do topo', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const b = (await page.getByRole('region', { name: 'Cookies' }).boundingBox())!;
+  const cta = (await page.locator('[data-hero] .botao').boundingBox())!;
+  expect(cta.y + cta.height).toBeLessThanOrEqual(b.y);
+});
