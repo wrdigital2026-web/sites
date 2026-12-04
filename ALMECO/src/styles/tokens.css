@@ -1,0 +1,16 @@
+:root {
+  --azul-profundo: #0b3a4d;
+  --petroleo: #1f6f86;
+  --azul-logo: #59aac3;
+  --azul-claro: #8fd0e3;
+  --gelo: #eaf4f7;
+  --branco: #ffffff;
+  --texto: #33474f;
+
+  --noite: #07222f;
+  --fonte: 'Montserrat Variable', 'Segoe UI', sans-serif;
+  --largura: 72rem;
+  --margem: clamp(1.25rem, 5vw, 3rem);
+  --secao: clamp(3.5rem, 8vw, 6.5rem);
+  --raio: 0.625rem;
+}
