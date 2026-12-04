@@ -1,0 +1,40 @@
+---
+import InnerPage from '../../layouts/InnerPage.astro';
+import Faq from '../../components/Faq.astro';
+import { services, type Service } from '../../data/services';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props as { service: Service };
+---
+<InnerPage title={`${service.title} | Almeco`} description={`${service.title}: ${service.summary}`} heading={service.title} lead={service.summary} context={{ kind: 'service', name: service.title }} service={service.slug} ctaLabel="Fale sobre este serviço">
+  <section class="secao" data-reveal>
+    <div class="wrap duas">
+      <div>
+        <h2>Para quem é</h2>
+        <ul>{service.audience.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div>
+        <h2>O que está incluído</h2>
+        <ul>{service.includes.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  <section class="secao escuro" data-reveal>
+    <div class="wrap">
+      <h2>Como funciona</h2>
+      <ol>{service.steps.map((step) => <li>{step}</li>)}</ol>
+    </div>
+  </section>
+  <Faq items={service.faq} />
+</InnerPage>
+
+<style>
+  .duas { display: grid; gap: 3.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  ul { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+  ul li { padding: 1rem 0; border-top: 1px solid #cfe3e9; }
+  ol { counter-reset: etapa; list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  ol li { counter-increment: etapa; border-top: 5px solid var(--azul-logo); padding-top: 1.1rem; }
+  ol li::before { content: counter(etapa); display: block; font-size: 2.2rem; font-weight: 700; color: var(--azul-claro); }
+</style>

@@ -1,0 +1,34 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import { jaOpero } from '../data/pages';
+---
+<InnerPage title="Melhore sua operação de comércio exterior | Almeco" description="Diagnóstico, gestão terceirizada e conformidade para empresas que já importam ou exportam e querem reduzir custos e riscos." heading={jaOpero.heading} lead={jaOpero.lead} context={{ kind: 'operating' }} ctaLabel="Peça um diagnóstico">
+  <section class="secao" data-reveal>
+    <div class="wrap">
+      <h2>Sinais de alerta</h2>
+      <dl>{jaOpero.alerts.map((a) => <div><dt>{a.title}</dt><dd>{a.text}</dd></div>)}</dl>
+    </div>
+  </section>
+  <section class="secao escuro" data-reveal>
+    <div class="wrap">
+      <h2>Diagnóstico da operação</h2>
+      <ul>{jaOpero.diagnosis.map((d) => <li>{d}</li>)}</ul>
+    </div>
+  </section>
+  <section class="secao" data-reveal>
+    <div class="wrap duas">
+      <div><h2>Gestão terceirizada</h2><p>{jaOpero.outsourcing}</p></div>
+      <div><h2>Conformidade</h2><p>{jaOpero.compliance}</p><p><a href="/servicos/conformidade-regulatoria/">Ver o serviço de conformidade</a></p></div>
+    </div>
+  </section>
+</InnerPage>
+
+<style>
+  dl { display: grid; gap: 2rem 3rem; margin: 2rem 0 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  dl div { border-top: 5px solid var(--azul-logo); padding-top: 1rem; }
+  dt { font-weight: 700; font-size: 1.2rem; color: var(--azul-profundo); }
+  dd { margin: 0.4rem 0 0; }
+  ul { list-style: none; padding: 0; margin: 1.5rem 0 0; max-width: 48rem; }
+  ul li { padding: 1.1rem 0; border-top: 1px solid #1f5368; font-size: 1.1rem; }
+  .duas { display: grid; gap: 3.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+</style>

@@ -1,0 +1,22 @@
+---
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<section class="secao gelo" data-reveal>
+  <div class="wrap estreito">
+    <h2>Perguntas frequentes</h2>
+    {items.map((item) => (
+      <details>
+        <summary>{item.q}</summary>
+        <p>{item.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+
+<style>
+  .estreito { max-width: 52rem; }
+  details { border-bottom: 1px solid #c4dde5; }
+  summary { cursor: pointer; padding: 1.15rem 0; font-weight: 600; color: var(--azul-profundo); }
+  p { padding-bottom: 1rem; }
+</style>

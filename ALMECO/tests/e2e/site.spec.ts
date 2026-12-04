@@ -52,3 +52,33 @@ test('página inicial segue a spec', async ({ page }) => {
   await expect(page.getByTestId('etapa')).toHaveText(['Diagnóstico', 'Planejamento', 'Documentação', 'Embarque', 'Desembaraço', 'Entrega']);
   await expect(page.getByTestId('provas')).toHaveCount(0);
 });
+
+const internas = ['/servicos/', '/servicos/importacao/', '/servicos/exportacao/', '/servicos/conformidade-regulatoria/', '/servicos/logistica-aduaneira/', '/comecar/', '/ja-opero/', '/quem-somos/'];
+
+test('páginas internas existem com título e descrição próprios', async ({ page }) => {
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+  for (const path of internas) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(200);
+    await expect(page.locator('h1')).toHaveCount(1);
+    titles.add(await page.title());
+    descriptions.add((await page.locator('meta[name="description"]').getAttribute('content'))!);
+  }
+  expect(titles.size).toBe(internas.length);
+  expect(descriptions.size).toBe(internas.length);
+});
+
+test('cada serviço leva o próprio contexto ao contato', async ({ page }) => {
+  await page.goto('/servicos/exportacao/');
+  await expect(page.locator('main a[href="/contato/?servico=exportacao"]')).toHaveCount(1);
+  const href = await page.locator('main a[data-whatsapp]').first().getAttribute('href');
+  expect(new URL(href!).searchParams.get('text')).toBe('Olá! Quero saber mais sobre Gestão de Exportação.');
+});
+
+test('quem somos sem linha do tempo mostra o texto sobre 1994', async ({ page }) => {
+  await page.goto('/quem-somos/');
+  await expect(page.getByTestId('historia')).toContainText('1994');
+  await expect(page.getByTestId('linha-do-tempo')).toHaveCount(0);
+  expect(await page.locator('img').evaluateAll((list) => (list as HTMLImageElement[]).filter((i) => i.complete && i.naturalWidth === 0).length)).toBe(0);
+});

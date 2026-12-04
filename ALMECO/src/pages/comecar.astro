@@ -1,0 +1,30 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import Faq from '../components/Faq.astro';
+import { comecar } from '../data/pages';
+---
+<InnerPage title="Como começar a importar ou exportar | Almeco" description="Passo a passo, erros comuns e o que preparar para a sua primeira importação ou exportação, com a consultoria da Almeco." heading={comecar.heading} lead={comecar.lead} context={{ kind: 'start' }}>
+  <section class="secao" data-reveal>
+    <div class="wrap">
+      <h2>Passo a passo</h2>
+      <ol>{comecar.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+    </div>
+  </section>
+  <section class="secao escuro" data-reveal>
+    <div class="wrap duas">
+      <div><h2>Erros comuns</h2><ul>{comecar.mistakes.map((m) => <li>{m}</li>)}</ul></div>
+      <div><h2>O que preparar</h2><ul>{comecar.prepare.map((m) => <li>{m}</li>)}</ul></div>
+    </div>
+  </section>
+  <Faq items={comecar.faq} />
+</InnerPage>
+
+<style>
+  ol { counter-reset: passo; list-style: none; padding: 0; margin: 2rem 0 0; max-width: 52rem; }
+  ol li { counter-increment: passo; position: relative; padding: 0 0 2rem 4.5rem; }
+  ol li::before { content: counter(passo); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 3rem; height: 3rem; border: 5px solid var(--azul-logo); border-radius: 999px; font-weight: 700; color: var(--azul-profundo); }
+  ol li:not(:last-child)::after { content: ''; position: absolute; left: calc(1.5rem - 3px); top: 3rem; bottom: 0; width: 6px; background: var(--azul-logo); }
+  .duas { display: grid; gap: 3.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  ul { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+  ul li { padding: 1rem 0; border-top: 1px solid #1f5368; }
+</style>
