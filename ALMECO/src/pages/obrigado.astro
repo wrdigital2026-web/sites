@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { whatsappUrl } from '../lib/whatsapp';
+---
+<Base title="Mensagem enviada | Almeco" description="Recebemos a sua mensagem." noindex>
+  <section class="secao escuro">
+    <div class="wrap">
+      <h1>Mensagem enviada</h1>
+      <p>Obrigado pelo contato. A equipe da Almeco vai responder pelos dados que você informou.</p>
+      <p><a class="botao botao-claro" href="/">Voltar ao início</a> <a class="botao botao-linha" data-whatsapp href={whatsappUrl({ kind: 'general' })} target="_blank" rel="noopener">Conversar no WhatsApp</a></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,74 @@
+---
+import { services } from '../data/services';
+import { whatsappUrl, type WhatsAppContext } from '../lib/whatsapp';
+const { context = { kind: 'general' } } = Astro.props as { context?: WhatsAppContext };
+const zap = whatsappUrl(context);
+const fields = [
+  { name: 'name', label: 'Nome', type: 'text', autocomplete: 'name' },
+  { name: 'company', label: 'Empresa', type: 'text', autocomplete: 'organization' },
+  { name: 'email', label: 'E-mail', type: 'email', autocomplete: 'email' },
+  { name: 'phone', label: 'Telefone', type: 'tel', autocomplete: 'tel' },
+];
+---
+<form data-contact method="post" action="/api/contato/">
+  <div class="grade">
+    {fields.map((f) => (
+      <div class="campo">
+        <label for={`c-${f.name}`}>{f.label}</label>
+        <input id={`c-${f.name}`} name={f.name} type={f.type} autocomplete={f.autocomplete} required />
+        <p class="erro" id={`erro-${f.name}`} hidden></p>
+      </div>
+    ))}
+  </div>
+  <fieldset class="campo" data-field="profile">
+    <legend>Situação da sua empresa</legend>
+    <label><input type="radio" name="profile" value="comecar" required /> Quero começar</label>
+    <label><input type="radio" name="profile" value="ja-opero" /> Já opero</label>
+    <p class="erro" id="erro-profile" hidden></p>
+  </fieldset>
+  <div class="campo">
+    <label for="c-service">Serviço</label>
+    <select id="c-service" name="service">
+      <option value="">Selecione (opcional)</option>
+      {services.map((s) => <option value={s.slug}>{s.title}</option>)}
+      <option value="nao-sei">Não sei</option>
+    </select>
+    <p class="erro" id="erro-service" hidden></p>
+  </div>
+  <div class="campo">
+    <label for="c-message">Mensagem</label>
+    <textarea id="c-message" name="message" rows="4" maxlength="2000"></textarea>
+    <p class="erro" id="erro-message" hidden></p>
+  </div>
+  <div class="campo">
+    <label class="aceite"><input type="checkbox" name="privacy" required /> <span>Li a <a href="/politica-de-privacidade/">política de privacidade</a></span></label>
+    <p class="erro" id="erro-privacy" hidden></p>
+  </div>
+  <div class="sr-only" aria-hidden="true">
+    <label>Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <div class="falha" role="alert" hidden>
+    <p data-falha>Não foi possível enviar agora. O que você digitou foi mantido.</p>
+    <a data-whatsapp href={zap} target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+  </div>
+  <button class="botao" type="submit">Enviar</button>
+</form>
+
+<script>
+  import '../scripts/form';
+</script>
+
+<style>
+  form { display: grid; gap: 1.25rem; }
+  .grade { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .campo { display: grid; gap: 0.35rem; align-content: start; margin: 0; padding: 0; border: 0; }
+  label, legend { font-weight: 600; color: var(--azul-profundo); padding: 0; }
+  fieldset label, .aceite { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; min-height: 2.5rem; }
+  input:not([type='radio'], [type='checkbox']), select, textarea { width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem; border: 1.5px solid #6f98a6; border-radius: var(--raio); font: inherit; color: var(--texto); background: var(--branco); }
+  input[type='radio'], input[type='checkbox'] { width: 1.15rem; height: 1.15rem; accent-color: var(--petroleo); }
+  [aria-invalid='true'] { border-color: #b3261e !important; outline-color: #b3261e; }
+  .erro { margin: 0; color: #9b1c16; font-size: 0.9rem; font-weight: 600; }
+  .falha { padding: 1rem 1.25rem; border: 1.5px solid #b3261e; border-radius: var(--raio); background: #fdf1f0; color: #7a1510; }
+  .falha p { margin-bottom: 0.4rem; }
+  .botao { justify-self: start; min-width: 12rem; }
+</style>

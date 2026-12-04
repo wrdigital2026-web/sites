@@ -1,0 +1,20 @@
+---
+import ContactForm from './ContactForm.astro';
+import { whatsappUrl, type WhatsAppContext } from '../lib/whatsapp';
+const { context = { kind: 'general' } } = Astro.props as { context?: WhatsAppContext };
+---
+<section class="secao gelo" id="contato">
+  <div class="wrap duas">
+    <div>
+      <h2>Conte o que a sua empresa precisa</h2>
+      <p>Preencha o formulário ou, se preferir, converse agora pelo WhatsApp.</p>
+      <p><a class="botao botao-linha" data-whatsapp href={whatsappUrl(context)} target="_blank" rel="noopener">Conversar no WhatsApp</a></p>
+    </div>
+    <ContactForm context={context} />
+  </div>
+</section>
+
+<style>
+  .duas { display: grid; gap: 3rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+  @media (max-width: 56rem) { .duas { grid-template-columns: 1fr; } }
+</style>

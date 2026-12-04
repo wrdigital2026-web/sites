@@ -1,0 +1,14 @@
+---
+import InnerPage from '../layouts/InnerPage.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { SITE } from '../config/site';
+---
+<InnerPage title="Contato | Almeco" description="Fale com a Almeco por formulário ou WhatsApp sobre importação, exportação, conformidade e logística aduaneira." heading="Fale com um especialista" lead="A equipe da Almeco responde pelo canal que você preferir." semContato>
+  <ContactSection />
+  <section class="secao">
+    <div class="wrap">
+      <h2>Redes sociais</h2>
+      <p><a href={SITE.social.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={SITE.social.facebook} target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+  </section>
+</InnerPage>
