@@ -1,0 +1,26 @@
+---
+import { people } from '../data/proof';
+---
+<section class="secao" data-reveal>
+  <div class="wrap">
+    <h2>Quem conduz</h2>
+    <p>Você fala diretamente com os especialistas que acompanham a operação.</p>
+    <ul>
+      {people.map((p) => (
+        <li>
+          {p.photo && <img src={p.photo} alt={`Foto de ${p.name}`} width="320" height="320" loading="lazy" />}
+          <h3>{p.name}</h3>
+          {p.role && <p class="funcao">{p.role}</p>}
+          {p.bio && <p>{p.bio}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  li { border-top: 6px solid var(--azul-logo); padding-top: 1.25rem; }
+  .funcao { font-weight: 600; color: var(--petroleo); }
+  img { border-radius: var(--raio); margin-bottom: 1rem; }
+</style>

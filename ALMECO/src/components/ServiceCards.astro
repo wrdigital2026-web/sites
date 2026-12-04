@@ -1,0 +1,32 @@
+---
+import { services } from '../data/services';
+interface Props { heading?: string }
+const { heading = 'Serviços' } = Astro.props;
+---
+<section class="secao" data-reveal>
+  <div class="wrap">
+    <h2>{heading}</h2>
+    <ul>
+      {services.map((s) => (
+        <li>
+          <a href={`/servicos/${s.slug}/`}>
+            <h3>{s.title}</h3>
+            <p>{s.summary}</p>
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  ul { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 2px solid var(--azul-profundo); }
+  li { border-bottom: 1px solid #cfe3e9; }
+  a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 2rem; align-items: center; padding: 1.75rem 0.75rem; text-decoration: none; color: var(--texto); transition: background-color 180ms ease; }
+  a:hover { background: var(--gelo); }
+  h3, p { margin: 0; }
+  span { font-size: 1.5rem; color: var(--petroleo); transition: transform 180ms ease; }
+  a:hover span { transform: translateX(6px); }
+  @media (max-width: 48rem) { a { grid-template-columns: 1fr auto; gap: 0.75rem; } h3 { grid-column: 1; } p { grid-column: 1; grid-row: 2; } span { grid-column: 2; grid-row: 1; } }
+</style>

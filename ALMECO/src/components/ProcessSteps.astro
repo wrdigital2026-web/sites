@@ -1,0 +1,30 @@
+---
+import { processSteps } from '../data/proof';
+---
+<section class="secao gelo" data-reveal>
+  <div class="wrap">
+    <h2>Como trabalhamos</h2>
+    <p>Etapas ligadas, para a operação não perder informação no caminho.</p>
+    <ol data-process>
+      {processSteps.map((step, i) => (
+        <li>
+          <span class="elo" aria-hidden="true">{i + 1}</span>
+          <span class="nome" data-testid="etapa">{step}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  ol { list-style: none; margin: 2.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
+  li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; text-align: center; font-weight: 600; color: var(--azul-profundo); }
+  li:not(:last-child)::after { content: ''; position: absolute; top: calc(1.6rem - 3px); left: calc(50% + 2.2rem); width: calc(100% - 4.4rem); height: 6px; border-radius: 3px; background: var(--azul-logo); transform: scaleX(var(--elo, 1)); transform-origin: left; }
+  .elo { display: grid; place-items: center; width: 4rem; height: 3.2rem; border: 5px solid var(--azul-logo); border-radius: 999px; background: var(--branco); }
+  .nome { font-size: 0.95rem; }
+  @media (max-width: 56rem) {
+    ol { grid-template-columns: 1fr; gap: 1.75rem; }
+    li { flex-direction: row; text-align: left; }
+    li:not(:last-child)::after { top: 3.2rem; left: calc(2rem - 3px); width: 6px; height: 1.75rem; transform: none; }
+  }
+</style>

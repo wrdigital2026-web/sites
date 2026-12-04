@@ -37,3 +37,18 @@ test('computador: botão flutuante de WhatsApp', async ({ page }) => {
   await expect(page.getByTestId('whatsapp-flutuante')).toHaveAttribute('href', /wa\.me\/5511991480203/);
   await expect(page.getByTestId('barra-fixa')).toBeHidden();
 });
+
+test('página inicial segue a spec', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await expect(page.locator('h1')).toHaveText('Importar e exportar com quem conhece o caminho');
+  await expect(page.getByText('Consultoria e gestão em comércio exterior desde 1994', { exact: true })).toBeVisible();
+  await expect(page.locator('a[data-path="comecar"]')).toHaveAttribute('href', '/comecar/');
+  await expect(page.locator('a[data-path="comecar"]')).toContainText('Quero começar');
+  await expect(page.locator('a[data-path="ja-opero"]')).toHaveAttribute('href', '/ja-opero/');
+  for (const slug of ['importacao', 'exportacao', 'conformidade-regulatoria', 'logistica-aduaneira']) {
+    await expect(page.locator(`main a[href="/servicos/${slug}/"]`)).toHaveCount(1);
+  }
+  await expect(page.getByTestId('etapa')).toHaveText(['Diagnóstico', 'Planejamento', 'Documentação', 'Embarque', 'Desembaraço', 'Entrega']);
+  await expect(page.getByTestId('provas')).toHaveCount(0);
+});
