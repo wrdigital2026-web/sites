@@ -72,6 +72,6 @@ Dependem de informação ou decisão antes de publicar:
 - [ ] Analytics: código pronto, falta o identificador do Google Analytics
 - [ ] Formulário: pronto, faltam o e-mail de destino, o remetente e a chave do serviço de envio
 - [ ] Arquivo do vídeo do navio (o topo roda só com o porto)
-- [ ] Medição do Lighthouse (precisa autorizar o download da ferramenta)
+- [x] Lighthouse no celular, build local, 04/12/2026 (desempenho / acessibilidade / boas práticas / SEO): inicial 99/100/100/100, serviço de importação 99/100/100/100, contato 100/100/100/100. Repetir na prévia
 
 Roteiro completo em `docs/PUBLICACAO.md`.

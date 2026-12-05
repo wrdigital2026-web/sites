@@ -15,7 +15,7 @@ Rode `npm run check:release` com as variáveis de produção. O comando termina 
   - `PUBLIC_GA_ID`: identificador do Google Analytics (sem ele o site funciona, mas não mede)
 - [ ] Plano comercial da Vercel (o plano gratuito não permite uso comercial)
 - [ ] Revisão dos alertas de `npm audit` (hoje há 4 de gravidade alta em dependências indiretas, sem correção sem quebra)
-- [ ] Lighthouse no celular com 90 ou mais nas quatro categorias (inicial, uma página de serviço e contato)
+- [ ] Repetir o Lighthouse no celular na prévia: 90 ou mais nas quatro categorias (inicial, uma página de serviço e contato). No build local de 04/12/2026 todas ficaram em 99 ou 100
 
 ## 2. Vídeos do topo
 
