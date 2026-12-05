@@ -52,7 +52,12 @@ function start(hero: HTMLElement) {
       });
       if (paused) video.pause();
       schedule();
-    }).catch(() => fail(index));
+    }).catch((error) => failUnlessAborted(index, error));
+  }
+
+  // pause() durante o carregamento rejeita o play() com AbortError: o clipe continua bom.
+  function failUnlessAborted(index: number, error: unknown) {
+    if ((error as Error | undefined)?.name !== 'AbortError') fail(index);
   }
 
   function fail(index: number) {
@@ -77,7 +82,8 @@ function start(hero: HTMLElement) {
       window.clearTimeout(timer);
       videos.forEach((v) => v.pause());
     } else {
-      videos[current].play().then(schedule).catch(() => fail(current));
+      const index = current;
+      videos[index].play().then(schedule).catch((error) => failUnlessAborted(index, error));
     }
   });
 

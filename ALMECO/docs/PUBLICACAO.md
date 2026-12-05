@@ -4,7 +4,7 @@ Nada aqui deve ser executado sem autorização. Prévia, publicação e domínio
 
 ## 1. O que precisa estar pronto
 
-Rode `npm run check:release` com as variáveis de produção. O comando termina com erro enquanto faltar item obrigatório.
+Rode `npm run check:release` com as variáveis de produção. O comando termina com erro enquanto faltar item obrigatório. O build de produção na Vercel também falha, com a mesma lista.
 
 - [ ] Razão social, CNPJ e contato de privacidade em `src/config/legal.ts` (endereço, se for publicado)
 - [ ] Textos de privacidade e termos revisados por quem responde juridicamente pelo cliente

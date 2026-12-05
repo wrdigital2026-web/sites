@@ -42,3 +42,21 @@ test('com reduzir movimento nenhum vídeo é pedido', async ({ page }) => {
   await page.waitForTimeout(800);
   expect(requests).toEqual([]);
 });
+
+test('pausar durante o carregamento não descarta o vídeo', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => {
+    const pending = new WeakMap<HTMLMediaElement, (e: unknown) => void>();
+    HTMLMediaElement.prototype.play = function () { return new Promise<void>((_, reject) => { pending.set(this, reject); }); };
+    HTMLMediaElement.prototype.pause = function () { pending.get(this)?.(new DOMException('interrompido', 'AbortError')); pending.delete(this); };
+    window.addEventListener('error', (e) => { if (e.target instanceof HTMLVideoElement) e.stopImmediatePropagation(); }, true);
+  });
+  await page.route('**/media/**', (r) => r.fulfill({ status: 200, contentType: 'video/mp4', body: '' }));
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Pausar vídeo' }).click();
+  await expect(page.getByRole('button', { name: 'Retomar vídeo' })).toBeVisible();
+  await expect(page.locator('[data-hero]')).toHaveAttribute('data-atual', 'porto');
+  await page.getByRole('button', { name: 'Retomar vídeo' }).click();
+  await page.getByRole('button', { name: 'Pausar vídeo' }).click();
+  await expect(page.getByRole('button', { name: 'Retomar vídeo' })).toBeVisible();
+});

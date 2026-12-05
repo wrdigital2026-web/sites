@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LEGAL } from '../../src/config/legal';
-import { releaseBlockers, unlicensedFiles } from '../../src/lib/release';
+import { assertReleasable, releaseBlockers, unlicensedFiles } from '../../src/lib/release';
 
 const nulo = { razaoSocial: null, cnpj: null, endereco: null, contatoPrivacidade: null };
 
@@ -29,5 +29,21 @@ describe('unlicensedFiles', () => {
       { id: 'porto', desktop: '/media/porto.mp4', mobile: '/media/porto-mobile.mp4', licensed: false },
       { id: 'navio', desktop: '/media/navio.mp4', mobile: '/media/navio-mobile.mp4', licensed: true },
     ])).toEqual(['/media/porto.mp4', '/media/porto-mobile.mp4']);
+  });
+});
+
+describe('assertReleasable', () => {
+  it('build de produção com pendências falha', () => {
+    expect(() => assertReleasable({ VERCEL_ENV: 'production' }, nulo)).toThrow(/Publicação bloqueada[\s\S]*CONTACT_TO/);
+  });
+
+  it('prévia e desenvolvimento seguem sem os dados', () => {
+    expect(() => assertReleasable({ VERCEL_ENV: 'preview' }, nulo)).not.toThrow();
+    expect(() => assertReleasable({}, nulo)).not.toThrow();
+  });
+
+  it('produção completa passa', () => {
+    const env = { VERCEL_ENV: 'production', CONTACT_TO: 'a@exemplo.com', CONTACT_FROM: 'b@exemplo.com', RESEND_API_KEY: 'chave-de-teste' };
+    expect(() => assertReleasable(env, { razaoSocial: 'Empresa Teste', cnpj: '00.000.000/0000-00', endereco: null, contatoPrivacidade: 'c@exemplo.com' })).not.toThrow();
   });
 });
